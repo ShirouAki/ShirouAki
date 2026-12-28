@@ -14,7 +14,6 @@
   <meta property="og:site_name" content="紫狼あき">
   <meta property="og:locale" content="ja_JP">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="紫狼あき | ShirouAki">
   <meta name="twitter:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
@@ -38,4 +37,113 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Helvetica Neue", "Hiragino Sans", "N
+      font-family: "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(196, 181, 253, 0.25); }
+      50% { box-shadow: 0 0 45px rgba(196, 181, 253, 0.45); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fixed-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(8, 8, 12, 0.55), rgba(8, 8, 12, 0.7)),
+        url('bg.png') center/cover no-repeat;
+      z-index: -1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .logo {
+      max-width: 380px;
+      width: 90%;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
+      animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 2.5px solid var(--lavender);
+      object-fit: cover;
+      margin-bottom: 24px;
+      animation: fadeUp 1s ease-out 0.5s both, softGlow 4s ease-in-out infinite 1.5s;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--lavender-soft);
+      margin-bottom: 8px;
+      animation: fadeUp 1s ease-out 0.7s both;
+    }
+
+    .hero .romaji {
+      font-size: 0.95rem;
+      color: var(--lavender-dark);
+      letter-spacing: 0.25em;
+      margin-bottom: 12px;
+      animation: fadeUp 1s ease-out 0.85s both;
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      animation: fadeUp 1s ease-out 1s both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--lavender-dark);
+      animation: bounce 2.2s ease-in-out infinite;
+      opacity: 0.8;
+    }
+
+    .content-wrapper
