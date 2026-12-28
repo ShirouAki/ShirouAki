@@ -4,34 +4,620 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>紫狼あき | ShirouAki</title>
+
+  <!-- OGP設定 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="紫狼あき | ShirouAki">
+  <meta property="og:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
+  <meta property="og:url" content="https://shirouaki.github.io/ShirouAki/">
+  <meta property="og:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+  <meta property="og:site_name" content="紫狼あき">
+  <meta property="og:locale" content="ja_JP">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="紫狼あき | ShirouAki">
+  <meta name="twitter:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
+  <meta name="twitter:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+
   <style>
+    :root {
+      --bg: #08080c;
+      --card: #16161e;
+      --lavender: #c4b5fd;
+      --lavender-soft: #ddd6fe;
+      --lavender-dark: #8b7ec8;
+      --text: #f1f0f7;
+      --text-muted: #9b95b0;
+      --border: rgba(196, 181, 253, 0.12);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: #08080c;
-      color: #f1f0f7;
-      font-family: sans-serif;
-      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes softGlow {
+      0%, 100% { box-shadow: 0 0 30px rgba(196, 181, 253, 0.25); }
+      50% { box-shadow: 0 0 45px rgba(196, 181, 253, 0.45); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fixed-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: 
+        linear-gradient(rgba(8, 8, 12, 0.55), rgba(8, 8, 12, 0.7)),
+        url('bg.png') center/cover no-repeat;
+      z-index: -1;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
       padding: 40px 20px;
+      position: relative;
+    }
+
+    .logo {
+      max-width: 380px;
+      width: 90%;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
+      animation: fadeUp 1s ease-out 0.2s both;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 2.5px solid var(--lavender);
+      object-fit: cover;
+      margin-bottom: 24px;
+      animation: fadeUp 1s ease-out 0.5s both, softGlow 4s ease-in-out infinite 1.5s;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      color: var(--lavender-soft);
+      margin-bottom: 8px;
+      animation: fadeUp 1s ease-out 0.7s both;
+    }
+
+    .hero .romaji {
+      font-size: 0.95rem;
+      color: var(--lavender-dark);
+      letter-spacing: 0.25em;
+      margin-bottom: 12px;
+      animation: fadeUp 1s ease-out 0.85s both;
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      animation: fadeUp 1s ease-out 1s both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--lavender-dark);
+      animation: bounce 2.2s ease-in-out infinite;
+      opacity: 0.8;
+    }
+
+    .content-wrapper {
+      background-color: var(--bg);
+      position: relative;
+    }
+
+    .section {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 90px 24px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--lavender);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--lavender);
+      margin-top: 12px;
+    }
+
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      transition: all 0.4s ease;
+    }
+    .profile-card:hover {
+      border-color: rgba(196, 181, 253, 0.3);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+    }
+    .profile-card img {
+      height: 260px;
+      width: auto;
+      max-width: 180px;
+      border-radius: 12px;
+      object-fit: contain;
+      flex-shrink: 0;
+      transition: transform 0.4s ease;
+    }
+    .profile-card:hover img {
+      transform: scale(1.02);
+    }
+    .profile-info h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--lavender-soft);
+      margin-bottom: 4px;
+    }
+    .profile-info .romaji {
+      font-size: 0.9rem;
+      color: var(--lavender-dark);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .profile-info .birthday {
+      font-size: 0.9rem;
+      color: var(--lavender);
+      margin-bottom: 14px;
+    }
+    .profile-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .status-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-indicator.live {
+      background: #ff4d4d;
+      box-shadow: 0 0 12px #ff4d4d;
+      animation: pulse 1.5s infinite;
+    }
+    .status-indicator.offline {
+      background: #666;
+    }
+    .status-text {
+      flex: 1;
+      min-width: 200px;
+    }
+    .status-text strong {
+      font-size: 1.2rem;
+      color: var(--lavender-soft);
+    }
+    .status-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      line-height: 2;
+    }
+
+    .btn-main {
+      display: inline-block;
+      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+      color: #0f0f14;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-main:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(196, 181, 253, 0.4);
+    }
+
+    .archive-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .links-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .link-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.35s ease;
+    }
+    .link-card:hover {
+      border-color: rgba(196, 181, 253, 0.4);
+      background: #1c1c26;
+      transform: translateX(8px);
+    }
+    .link-card strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+      color: var(--lavender-soft);
+    }
+    .link-card span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .gallery-preview-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      transition: all 0.35s ease;
+    }
+    .gallery-preview-item:hover {
+      transform: translateY(-5px);
+      border-color: rgba(196, 181, 253, 0.4);
+    }
+    .gallery-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn-more {
+      display: inline-block;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-soft);
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+    }
+    .btn-more:hover {
+      background: rgba(196, 181, 253, 0.12);
+      transform: translateY(-3px);
+    }
+
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
       text-align: center;
     }
-    h1 {
-      color: #c4b5fd;
-      font-weight: 300;
-      letter-spacing: 0.1em;
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
     }
-    p {
-      color: #9b95b0;
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    a {
-      color: #c4b5fd;
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-soft);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(196, 181, 253, 0.12);
+      transform: translateY(-3px);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      background-color: var(--bg);
+    }
+
+    @media (max-width: 600px) {
+      .section { padding: 70px 20px; }
+      .profile-card { flex-direction: column; text-align: center; }
+      .profile-card img { height: 220px; max-width: 160px; }
+      .logo { max-width: 280px; }
+      .gallery-preview { grid-template-columns: repeat(2, 1fr); }
+      .status-box { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <h1>紫狼あき</h1>
-  <p>ShirouAki</p>
-  <p>Twitchでのんびりゲーム配信</p>
-  <br>
-  <p><a href="https://www.twitch.tv/shirou_aki" target="_blank">Twitch</a></p>
-  <p><a href="gallery.html">ギャラリー</a></p>
+
+  <div class="fixed-bg"></div>
+
+  <section class="hero">
+    <img src="logo.png" alt="紫狼あき ロゴ" class="logo">
+    <img src="icon.jpg" alt="紫狼あき" class="avatar">
+    <h1>紫狼あき</h1>
+    <p class="romaji">ShirouAki</p>
+    <p class="tagline">Twitchでのんびりゲーム配信</p>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <div class="content-wrapper">
+
+    <section class="section" id="profile">
+      <div class="section-title reveal">Profile</div>
+      <div class="profile-card reveal">
+        <img src="profile.png" alt="紫狼あき">
+        <div class="profile-info">
+          <h2>紫狼あき</h2>
+          <p class="romaji">ShirouAki</p>
+          <p class="birthday">誕生日：12月29日</p>
+          <p>
+            のんびりペースでゲームを楽しむ配信者です。<br>
+            気軽に見に来てくれると嬉しいです。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="status">
+      <div class="section-title reveal">Stream Status</div>
+      <div class="status-box reveal">
+        <div class="status-indicator offline" id="status-indicator"></div>
+        <div class="status-text">
+          <strong id="status-label">確認中...</strong>
+          <p id="status-detail">Twitchの状態を取得しています</p>
+        </div>
+        <a href="https://www.twitch.tv/shirou_aki" class="btn-main" id="status-button" target="_blank">
+          Twitchを開く
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-title reveal">About</div>
+      <p class="about-text reveal">
+        ゲームをのんびり楽しむ配信をしています。<br>
+        その日の気分でいろんなゲームをやります。<br>
+        一緒にゆっくり過ごしましょう。
+      </p>
+      <a href="https://www.twitch.tv/shirou_aki" class="btn-main reveal" target="_blank">
+        Twitchで見る
+      </a>
+    </section>
+
+    <section class="section" id="archive">
+      <div class="section-title reveal">Latest Archive</div>
+      <div class="archive-box reveal">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/videoseries?list=UUwK2Rv-MpKqw-msfI-Ns3UA" 
+            title="最新アーカイブ"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 0.9rem;">
+          YouTubeの最新動画が自動で表示されます
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="links">
+      <div class="section-title reveal">Links</div>
+      <div class="links-grid">
+        <a href="https://www.twitch.tv/shirou_aki" class="link-card reveal" target="_blank">
+          <strong>Twitch</strong>
+          <span>メインの配信場所</span>
+        </a>
+        <a href="https://www.youtube.com/channel/UCwK2Rv-MpKqw-msfI-Ns3UA" class="link-card reveal" target="_blank">
+          <strong>YouTube</strong>
+          <span>アーカイブ・同時配信</span>
+        </a>
+        <a href="https://x.com/V7Gse" class="link-card reveal" target="_blank">
+          <strong>X (Twitter)</strong>
+          <span>配信告知・日常</span>
+        </a>
+        <a href="https://discord.gg/dm3hXXHqgg" class="link-card reveal" target="_blank">
+          <strong>Discord</strong>
+          <span>コミュニティ</span>
+        </a>
+        <a href="https://www.amazon.jp/hz/wishlist/ls/2HBEOML036BP6?ref_=wl_share" class="link-card reveal" target="_blank">
+          <strong>Amazon ほしいものリスト</strong>
+          <span>サポートはこちら</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-title reveal">Gallery</div>
+      <div class="gallery-preview" id="gallery-preview"></div>
+      <div style="text-align: center;">
+        <a href="gallery.html" class="btn-more reveal">もっと見る</a>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-title reveal">Contact</div>
+      <div class="contact-box reveal">
+        <p>
+          案件やご連絡はこちらまでお願いします。<br>
+          配信関連のみ対応しています。
+        </p>
+        <div class="contact-buttons">
+          <a href="https://x.com/V7Gse" class="btn-outline" target="_blank">XのDMで連絡</a>
+          <a href="mailto:shirouaki1229@gmail.com" class="btn-outline">メールで問い合わせ</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 紫狼あき / ShirouAki
+    </footer>
+  </div>
+
+  <script src="gallery.js"></script>
+  <script>
+    // ギャラリープレビュー
+    const previewContainer = document.getElementById('gallery-preview');
+    if (previewContainer && typeof galleryImages !== 'undefined') {
+      galleryImages.slice(0, 3).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'gallery-preview-item reveal';
+        const img = document.createElement('img');
+        img.src = `gallery/${item.file}`;
+        img.alt = 'ギャラリー画像';
+        img.loading = 'lazy';
+        div.appendChild(img);
+        previewContainer.appendChild(div);
+      });
+    }
+
+    // Twitchステータス
+    async function checkTwitchStatus() {
+      const indicator = document.getElementById('status-indicator');
+      const label = document.getElementById('status-label');
+      const detail = document.getElementById('status-detail');
+      const button = document.getElementById('status-button');
+
+      try {
+        const res = await fetch('https://decapi.me/twitch/uptime/shirou_aki');
+        const text = await res.text();
+
+        if (text.toLowerCase().includes('offline') || text.includes('is offline')) {
+          indicator.className = 'status-indicator offline';
+          label.textContent = 'オフライン';
+          detail.textContent = '現在配信していません';
+          button.textContent = 'Twitchを開く';
+        } else {
+          indicator.className = 'status-indicator live';
+          label.textContent = '配信中！';
+          detail.textContent = `配信時間: ${text}`;
+          button.textContent = '配信を見に行く';
+        }
+      } catch (e) {
+        indicator.className = 'status-indicator offline';
+        label.textContent = '確認できませんでした';
+        detail.textContent = 'しばらくしてから再度お試しください';
+      }
+    }
+
+    checkTwitchStatus();
+    setInterval(checkTwitchStatus, 5 * 60 * 1000);
+
+    // スクロールアニメーション
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
 </body>
 </html>
