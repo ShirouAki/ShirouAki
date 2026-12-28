@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>紫狼あき | ShirouAki</title>
 
-  <!-- OGP設定 -->
+  <!-- OGP -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="紫狼あき | ShirouAki">
   <meta property="og:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
@@ -13,8 +13,6 @@
   <meta property="og:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
   <meta property="og:site_name" content="紫狼あき">
   <meta property="og:locale" content="ja_JP">
-
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="紫狼あき | ShirouAki">
   <meta name="twitter:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
@@ -27,81 +25,155 @@
       --lavender-soft: #ddd6fe;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
       overflow: hidden;
       font-family: "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      position: relative;
+    }
+
+    /* パーティクル用キャンバス */
+    #particles {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
     }
 
     .loader {
       text-align: center;
+      z-index: 10;
+      position: relative;
     }
 
     .logo {
-      max-width: 320px;
-      width: 80%;
-      margin-bottom: 30px;
+      max-width: 340px;
+      width: 78%;
+      margin-bottom: 40px;
       opacity: 0;
-      animation: fadeUp 1.2s ease-out 0.3s forwards;
-      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
+      filter: drop-shadow(0 0 25px rgba(196, 181, 253, 0.45));
+      animation: logoIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
     .loading-text {
       color: var(--lavender);
-      font-size: 0.9rem;
-      letter-spacing: 0.25em;
+      font-size: 0.85rem;
+      letter-spacing: 0.35em;
       opacity: 0;
-      animation: fadeUp 1s ease-out 0.8s forwards;
+      animation: fadeUp 1s ease 1s forwards;
+      margin-bottom: 28px;
     }
 
+    /* プログレスバー風 */
+    .progress-wrap {
+      width: 180px;
+      height: 2px;
+      background: rgba(196, 181, 253, 0.15);
+      border-radius: 2px;
+      margin: 0 auto;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.3s forwards;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, transparent, var(--lavender), transparent);
+      animation: progress 2.2s cubic-bezier(0.4, 0, 0.2, 1) 1.5s forwards;
+    }
+
+    @keyframes logoIn {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
     @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes progress {
+      to { width: 100%; }
     }
 
     body.fade-out {
-      animation: fadeOut 0.8s ease-in forwards;
+      animation: fadeOut 0.9s ease-in forwards;
     }
-
     @keyframes fadeOut {
-      to {
-        opacity: 0;
-      }
+      to { opacity: 0; }
     }
   </style>
 </head>
 <body>
 
+  <canvas id="particles"></canvas>
+
   <div class="loader">
     <img src="logo.png" alt="紫狼あき" class="logo">
-    <div class="loading-text">Loading...</div>
+    <div class="loading-text">LOADING</div>
+    <div class="progress-wrap">
+      <div class="progress-bar"></div>
+    </div>
   </div>
 
   <script>
-    // 2.5秒表示した後にフェードアウトして mainpage.html へ移動
+    // シンプルな浮遊パーティクル
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2 + 0.5;
+        this.speedY = Math.random() * 0.4 + 0.1;
+        this.opacity = Math.random() * 0.5 + 0.1;
+      }
+      update() {
+        this.y -= this.speedY;
+        if (this.y < -10) {
+          this.y = canvas.height + 10;
+          this.x = Math.random() * canvas.width;
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(196, 181, 253, ${this.opacity})`;
+        ctx.fill();
+      }
+    }
+
+    for (let i = 0; i < 60; i++) particles.push(new Particle());
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 遷移
     setTimeout(() => {
       document.body.classList.add('fade-out');
       setTimeout(() => {
         window.location.href = 'mainpage.html';
-      }, 800);
-    }, 2500);
+      }, 900);
+    }, 3200);
   </script>
-
 </body>
 </html>
