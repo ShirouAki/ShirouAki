@@ -3,7 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>紫狼あき | Loading...</title>
+  <title>紫狼あき | ShirouAki</title>
+
+  <!-- OGP設定 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="紫狼あき | ShirouAki">
+  <meta property="og:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
+  <meta property="og:url" content="https://shirouaki.github.io/ShirouAki/">
+  <meta property="og:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+  <meta property="og:site_name" content="紫狼あき">
+  <meta property="og:locale" content="ja_JP">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="紫狼あき | ShirouAki">
+  <meta name="twitter:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
+  <meta name="twitter:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+
   <style>
     :root {
       --bg: #08080c;
@@ -29,7 +45,6 @@
 
     .loader {
       text-align: center;
-      animation: fadeIn 1s ease-out;
     }
 
     .logo {
@@ -38,71 +53,4 @@
       margin-bottom: 30px;
       opacity: 0;
       animation: fadeUp 1.2s ease-out 0.3s forwards;
-      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
-    }
-
-    .loading-text {
-      color: var(--lavender);
-      font-size: 0.9rem;
-      letter-spacing: 0.25em;
-      opacity: 0;
-      animation: fadeUp 1s ease-out 0.8s forwards;
-    }
-
-    .dots {
-      display: inline-block;
-      width: 40px;
-      text-align: left;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @keyframes fadeUp {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* 画面全体がフェードアウトする用 */
-    body.fade-out {
-      animation: fadeOut 0.8s ease-in forwards;
-    }
-
-    @keyframes fadeOut {
-      to {
-        opacity: 0;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="loader">
-    <!-- ロゴを表示（なければテキストに変更してもOK） -->
-    <img src="logo.png" alt="紫狼あき" class="logo">
-    <div class="loading-text">
-      Loading<span class="dots">...</span>
-    </div>
-  </div>
-
-  <script>
-    // 2.5秒後にフェードアウトして mainpage.html に移動
-    setTimeout(() => {
-      document.body.classList.add('fade-out');
-      
-      setTimeout(() => {
-        window.location.href = 'mainpage.html';
-      }, 800); // フェードアウトの時間
-    }, 2500); // ロード画面を表示する時間（ミリ秒）
-  </script>
-
-</body>
-</html>
+      filter: drop-shadow(0 0 20px rgba(196
