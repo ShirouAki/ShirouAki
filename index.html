@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>あなたの名前 | のんびりゲーム配信</title>
+  <title>紫狼あき | ShirouAki</title>
   <style>
     :root {
       --bg: #08080c;
@@ -45,49 +45,64 @@
       text-align: center;
       padding: 40px 20px;
       position: relative;
-      background: radial-gradient(ellipse at center, #1a1528 0%, #08080c 70%);
+      background: 
+        linear-gradient(rgba(8, 8, 12, 0.75), rgba(8, 8, 12, 0.85)),
+        url('bg.png') center/cover no-repeat;
     }
 
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 30%, rgba(196, 181, 253, 0.08), transparent 60%);
+      background: radial-gradient(circle at 50% 30%, rgba(196, 181, 253, 0.12), transparent 65%);
       pointer-events: none;
     }
 
+    .logo {
+      max-width: 380px;
+      width: 90%;
+      margin-bottom: 28px;
+      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
+    }
+
     .avatar {
-      width: 140px;
-      height: 140px;
+      width: 130px;
+      height: 130px;
       border-radius: 50%;
-      border: 2px solid var(--lavender);
+      border: 2.5px solid var(--lavender);
       object-fit: cover;
-      margin-bottom: 32px;
-      box-shadow: 0 0 40px rgba(196, 181, 253, 0.25);
+      margin-bottom: 24px;
+      box-shadow: 0 0 40px rgba(196, 181, 253, 0.35);
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      font-size: clamp(1.8rem, 5vw, 2.6rem);
       font-weight: 300;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.15em;
       color: var(--lavender-soft);
+      margin-bottom: 8px;
+    }
+
+    .hero .romaji {
+      font-size: 0.95rem;
+      color: var(--lavender-dark);
+      letter-spacing: 0.25em;
       margin-bottom: 12px;
     }
 
     .hero .tagline {
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-muted);
       letter-spacing: 0.08em;
-      margin-bottom: 40px;
     }
 
     .scroll-hint {
       position: absolute;
-      bottom: 40px;
+      bottom: 36px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.75rem;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.25em;
       color: var(--lavender-dark);
       animation: bounce 2.5s infinite;
     }
@@ -101,7 +116,7 @@
     .section {
       max-width: 780px;
       margin: 0 auto;
-      padding: 100px 24px;
+      padding: 90px 24px;
     }
 
     .section-title {
@@ -122,34 +137,19 @@
       margin-top: 12px;
     }
 
-    /* ===== About ===== */
-    .about-text {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 2;
+    /* ===== プロフィールカード ===== */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
-    .btn-main {
-      display: inline-block;
-      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
-      color: #0f0f14;
-      text-decoration: none;
-      padding: 14px 36px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      letter-spacing: 0.05em;
-      transition: all 0.3s ease;
-    }
-
-    .btn-main:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(196, 181, 253, 0.35);
-    }
-
-    /* ===== Links ===== */
-    .links-grid {
-      display: grid;
-      gap: 14px;
-   
+    .profile-card img {
+      width: 110px;
+      height: 110px;
+      border-radius: 50
