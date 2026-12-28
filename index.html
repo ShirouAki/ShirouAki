@@ -388,6 +388,7 @@
       text-transform: uppercase;
       margin-bottom: 28px;
       font-weight: 500;
+      position: relative;
     }
     .section-title::after {
       content: "";
@@ -398,7 +399,7 @@
       margin-top: 12px;
     }
 
-    /* プロフィール */
+    /* プロフィール（結合版） */
     .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -444,7 +445,8 @@
     .profile-info p {
       font-size: 0.95rem;
       color: var(--text-muted);
-      line-height: 1.7;
+      line-height: 1.8;
+      margin-bottom: 8px;
     }
 
     /* ステータス */
@@ -481,13 +483,6 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-top: 4px;
-    }
-
-    .about-text {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 2;
     }
 
     /* ボタン */
@@ -540,7 +535,7 @@
       box-shadow: 0 8px 20px rgba(196, 181, 253, 0.15);
     }
 
-    /* アーカイブ（YouTube + Twitch） */
+    /* アーカイブ（YouTube + Twitchアーカイブ） */
     .archive-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -574,6 +569,31 @@
       left: 0;
       width: 100%;
       height: 100%;
+    }
+
+    /* Twitchアーカイブ用カード */
+    .twitch-archive-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: all 0.35s;
+    }
+    .twitch-archive-card:hover {
+      border-color: rgba(196, 181, 253, 0.4);
+      transform: translateY(-4px);
+    }
+    .twitch-archive-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
     }
 
     /* リンク */
@@ -922,7 +942,7 @@
     </section>
 
     <div class="content-wrapper">
-      <!-- Profile -->
+      <!-- Profile + About 結合 -->
       <section class="section" id="profile">
         <div class="section-title reveal">Profile</div>
         <div class="profile-card reveal delay-1">
@@ -934,6 +954,11 @@
             <p>
               のんびりペースでゲームを楽しむ配信者です。<br>
               気軽に見に来てくれると嬉しいです。
+            </p>
+            <p>
+              ゲームをのんびり楽しむ配信をしています。<br>
+              その日の気分でいろんなゲームをやります。<br>
+              一緒にゆっくり過ごしましょう。
             </p>
           </div>
         </div>
@@ -954,20 +979,7 @@
         </div>
       </section>
 
-      <!-- About -->
-      <section class="section" id="about">
-        <div class="section-title reveal">About</div>
-        <p class="about-text reveal delay-1">
-          ゲームをのんびり楽しむ配信をしています。<br>
-          その日の気分でいろんなゲームをやります。<br>
-          一緒にゆっくり過ごしましょう。
-        </p>
-        <a href="https://www.twitch.tv/shirou_aki" class="btn-main reveal delay-2" target="_blank">
-          Twitchで見る
-        </a>
-      </section>
-
-      <!-- Archive (YouTube + Twitch) -->
+      <!-- Archive (YouTube + Twitchアーカイブ) -->
       <section class="section" id="archive">
         <div class="section-title reveal">Latest Archive</div>
         <div class="archive-grid reveal delay-1">
@@ -984,14 +996,15 @@
             </div>
           </div>
           <div class="archive-box">
-            <h3>Twitch</h3>
-            <div class="video-wrapper">
-              <iframe
-                src="https://player.twitch.tv/?channel=shirou_aki&parent=shirouaki.github.io&parent=localhost"
-                frameborder="0"
-                allowfullscreen="true"
-                scrolling="no">
-              </iframe>
+            <h3>Twitch Archive</h3>
+            <div class="twitch-archive-card">
+              <p>
+                Twitchの過去配信アーカイブは<br>
+                こちらからご覧いただけます
+              </p>
+              <a href="https://www.twitch.tv/shirou_aki/videos" class="btn-main" target="_blank">
+                アーカイブを見る
+              </a>
             </div>
           </div>
         </div>
