@@ -14,10 +14,9 @@ const galleryImages = [
     file: "3.png",
     artist: "U鳥さん(@ffgjm02)"
   }
-    {
+  {
     file: "4.png",
-    artist: "にっちさん(@niche27_
-)"
+    artist: "にっちさん(@niche27_)"
   },
   // 例:
   // {
