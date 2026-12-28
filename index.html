@@ -176,6 +176,7 @@
       transition: opacity 0.3s;
     }
     .header-logo:hover { opacity: 1; }
+
     .nav-links {
       display: flex;
       gap: 28px;
@@ -200,6 +201,77 @@
       width: 100%;
       height: 1px;
       background: var(--lavender);
+    }
+
+    /* ハンバーガー */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 110;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--lavender-soft);
+      transition: all 0.3s ease;
+    }
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+
+    /* モバイルメニュー */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: rgba(8, 8, 12, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 105;
+      padding: 100px 30px 40px;
+      transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid rgba(196, 181, 253, 0.1);
+    }
+    .mobile-nav.active {
+      right: 0;
+    }
+    .mobile-nav a {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.08);
+      transition: color 0.3s;
+    }
+    .mobile-nav a:hover,
+    .mobile-nav a.active {
+      color: var(--lavender-soft);
+    }
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 104;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    .mobile-overlay.active {
+      opacity: 1;
+      visibility: visible;
     }
 
     /* ===== ページ切り替え ===== */
@@ -299,7 +371,7 @@
       animation: bounce 2.2s ease-in-out infinite;
     }
 
-    /* ===== コンテンツ共通 ===== */
+    /* ===== コンテンツ ===== */
     .content-wrapper {
       background-color: var(--bg);
       position: relative;
@@ -452,22 +524,49 @@
     }
     .btn-main:hover::after { opacity: 0.65; }
 
-    /* アーカイブ */
+    .btn-more {
+      display: inline-block;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-soft);
+      text-decoration: none;
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+    }
+    .btn-more:hover {
+      background: rgba(196, 181, 253, 0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(196, 181, 253, 0.15);
+    }
+
+    /* アーカイブ（YouTube + Twitch） */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
     .archive-box {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 16px;
       overflow: hidden;
       transition: border-color 0.35s;
     }
     .archive-box:hover { border-color: rgba(196, 181, 253, 0.3); }
+    .archive-box h3 {
+      font-size: 0.9rem;
+      color: var(--lavender-soft);
+      margin-bottom: 12px;
+      letter-spacing: 0.05em;
+    }
     .video-wrapper {
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 12px;
+      border-radius: 10px;
     }
     .video-wrapper iframe {
       position: absolute;
@@ -518,7 +617,38 @@
       color: var(--text-muted);
     }
 
-    /* ギャラリー */
+    /* ギャラリープレビュー（TOP） */
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .gallery-preview-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .gallery-preview-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .gallery-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-preview-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ギャラリーページ */
     .gallery-hero {
       padding: 140px 20px 40px;
       text-align: center;
@@ -704,10 +834,15 @@
     }
 
     /* レスポンシブ */
+    @media (max-width: 900px) {
+      .archive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
     @media (max-width: 768px) {
       .header { padding: 14px 20px; }
-      .nav-links { gap: 16px; }
-      .nav-links a { font-size: 0.78rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
     }
     @media (max-width: 600px) {
       .section { padding: 70px 20px; }
@@ -715,7 +850,9 @@
       .profile-card img { height: 220px; max-width: 160px; }
       .logo { max-width: 280px; }
       .status-box { flex-direction: column; text-align: center; }
-      .nav-links { gap: 12px; }
+      .gallery-preview {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
@@ -725,7 +862,7 @@
 </head>
 <body>
 
-  <!-- ========== ローディング画面 ========== -->
+  <!-- ローディング -->
   <div id="loader">
     <canvas id="loader-particles"></canvas>
     <div class="loader-content">
@@ -737,7 +874,6 @@
     </div>
   </div>
 
-  <!-- 背景パーティクル -->
   <canvas id="bg-particles"></canvas>
   <div class="cursor-glow" id="cursor-glow"></div>
   <div class="fixed-bg"></div>
@@ -747,6 +883,7 @@
     <a href="#home">
       <img src="logo.png" alt="紫狼あき" class="header-logo">
     </a>
+
     <nav class="nav-links">
       <a href="#home" data-page="home">Home</a>
       <a href="#gallery" data-page="gallery">Gallery</a>
@@ -754,9 +891,26 @@
       <a href="#links" data-page="home">Links</a>
       <a href="#contact" data-page="home">Contact</a>
     </nav>
+
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
   </header>
 
-  <!-- ========== HOME PAGE ========== -->
+  <!-- モバイルメニュー -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#home" data-page="home">Home</a>
+    <a href="#gallery" data-page="gallery">Gallery</a>
+    <a href="#profile" data-page="home">Profile</a>
+    <a href="#status" data-page="home">Status</a>
+    <a href="#links" data-page="home">Links</a>
+    <a href="#contact" data-page="home">Contact</a>
+  </nav>
+
+  <!-- ========== HOME ========== -->
   <div id="home" class="page">
     <section class="hero">
       <img src="logo.png" alt="紫狼あき ロゴ" class="logo">
@@ -768,6 +922,7 @@
     </section>
 
     <div class="content-wrapper">
+      <!-- Profile -->
       <section class="section" id="profile">
         <div class="section-title reveal">Profile</div>
         <div class="profile-card reveal delay-1">
@@ -784,6 +939,7 @@
         </div>
       </section>
 
+      <!-- Status -->
       <section class="section" id="status">
         <div class="section-title reveal">Stream Status</div>
         <div class="status-box reveal delay-1">
@@ -798,6 +954,7 @@
         </div>
       </section>
 
+      <!-- About -->
       <section class="section" id="about">
         <div class="section-title reveal">About</div>
         <p class="about-text reveal delay-1">
@@ -810,24 +967,37 @@
         </a>
       </section>
 
+      <!-- Archive (YouTube + Twitch) -->
       <section class="section" id="archive">
         <div class="section-title reveal">Latest Archive</div>
-        <div class="archive-box reveal delay-1">
-          <div class="video-wrapper">
-            <iframe 
-              src="https://www.youtube.com/embed/videoseries?list=UUwK2Rv-MpKqw-msfI-Ns3UA" 
-              title="最新アーカイブ"
-              frameborder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-              allowfullscreen>
-            </iframe>
+        <div class="archive-grid reveal delay-1">
+          <div class="archive-box">
+            <h3>YouTube</h3>
+            <div class="video-wrapper">
+              <iframe 
+                src="https://www.youtube.com/embed/videoseries?list=UUwK2Rv-MpKqw-msfI-Ns3UA" 
+                title="YouTubeアーカイブ"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+              </iframe>
+            </div>
           </div>
-          <p style="text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 0.9rem;">
-            YouTubeの最新動画が自動で表示されます
-          </p>
+          <div class="archive-box">
+            <h3>Twitch</h3>
+            <div class="video-wrapper">
+              <iframe
+                src="https://player.twitch.tv/?channel=shirou_aki&parent=shirouaki.github.io&parent=localhost"
+                frameborder="0"
+                allowfullscreen="true"
+                scrolling="no">
+              </iframe>
+            </div>
+          </div>
         </div>
       </section>
 
+      <!-- Links -->
       <section class="section" id="links">
         <div class="section-title reveal">Links</div>
         <div class="links-grid">
@@ -854,6 +1024,16 @@
         </div>
       </section>
 
+      <!-- Gallery Preview -->
+      <section class="section" id="gallery-preview-section">
+        <div class="section-title reveal">Gallery</div>
+        <div class="gallery-preview" id="gallery-preview"></div>
+        <div style="text-align: center;">
+          <a href="#gallery" class="btn-more reveal delay-1">もっと見る</a>
+        </div>
+      </section>
+
+      <!-- Contact -->
       <section class="section" id="contact">
         <div class="section-title reveal">Contact</div>
         <div class="contact-box reveal delay-1">
@@ -874,17 +1054,15 @@
     </div>
   </div>
 
-  <!-- ========== GALLERY PAGE ========== -->
+  <!-- ========== GALLERY ========== -->
   <div id="gallery" class="page">
     <div class="gallery-hero">
       <h1>Gallery</h1>
       <p>紫狼あき</p>
     </div>
-
     <div class="gallery-container">
       <div class="gallery-grid" id="gallery-container"></div>
     </div>
-
     <footer>
       © 2026 紫狼あき / ShirouAki
     </footer>
@@ -901,9 +1079,8 @@
 
   <script src="gallery.js"></script>
   <script>
-    // ===== ローディング画面の制御 =====
+    // ===== ローディング =====
     window.addEventListener('load', () => {
-      // ローディング用パーティクル
       const loaderCanvas = document.getElementById('loader-particles');
       const loaderCtx = loaderCanvas.getContext('2d');
       let loaderParticles = [];
@@ -949,19 +1126,39 @@
       }
       animateLoader();
 
-      // 3.2秒後にフェードアウト
       setTimeout(() => {
         document.getElementById('loader').classList.add('fade-out');
-        // メインの表示開始
         showPage();
       }, 3200);
     });
 
-    // ===== ページ切り替え（ハッシュ） =====
+    // ===== ハンバーガーメニュー =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+
+    function toggleMenu() {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    mobileOverlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('active');
+        mobileOverlay.classList.remove('active');
+      });
+    });
+
+    // ===== ページ切り替え =====
     function showPage() {
       const hash = window.location.hash.slice(1) || 'home';
       const pages = document.querySelectorAll('.page');
-      const navLinks = document.querySelectorAll('.nav-links a');
+      const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
 
       pages.forEach(page => page.classList.remove('active'));
 
@@ -985,8 +1182,9 @@
 
       navLinks.forEach(link => {
         const page = link.getAttribute('data-page');
+        const href = link.getAttribute('href');
         if ((hash === 'gallery' && page === 'gallery') ||
-            (hash !== 'gallery' && page === 'home' && (link.getAttribute('href') === `#${hash}` || hash === 'home'))) {
+            (hash !== 'gallery' && page === 'home' && (href === `#${hash}` || hash === 'home' || href === '#home'))) {
           link.classList.add('active');
         } else {
           link.classList.remove('active');
@@ -996,7 +1194,7 @@
 
     window.addEventListener('hashchange', showPage);
 
-    // ===== ギャラリー生成 =====
+    // ===== ギャラリー生成（フル） =====
     const galleryContainer = document.getElementById('gallery-container');
     if (galleryContainer && typeof galleryImages !== 'undefined') {
       galleryImages.forEach((item, index) => {
@@ -1026,6 +1224,25 @@
         galleryContainer.appendChild(div);
 
         div.addEventListener('click', () => openLightbox(item));
+      });
+    }
+
+    // ===== ギャラリープレビュー（TOP） =====
+    const previewContainer = document.getElementById('gallery-preview');
+    if (previewContainer && typeof galleryImages !== 'undefined') {
+      galleryImages.slice(0, 3).forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = `gallery-preview-item reveal delay-${(index % 3) + 1}`;
+        const img = document.createElement('img');
+        img.src = `gallery/${item.file}`;
+        img.alt = 'ギャラリー画像';
+        img.loading = 'lazy';
+        div.appendChild(img);
+        previewContainer.appendChild(div);
+
+        div.addEventListener('click', () => {
+          window.location.hash = 'gallery';
+        });
       });
     }
 
@@ -1143,7 +1360,7 @@
     }
     animateBg();
 
-    // ===== マウス追従グロー =====
+    // ===== マウスグロー =====
     const glow = document.getElementById('cursor-glow');
     document.addEventListener('mousemove', (e) => {
       glow.style.left = e.clientX + 'px';
@@ -1160,7 +1377,7 @@
       }
     });
 
-    // ===== スクロールアニメーション =====
+    // ===== スクロールアニメ =====
     const reveals = document.querySelectorAll('#home .reveal');
     const revealOnScroll = () => {
       reveals.forEach(el => {
