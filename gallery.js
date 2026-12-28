@@ -1,7 +1,22 @@
-// 新しい画像は配列の「先頭」に追加してください（最新順）
+// 新しい画像は配列の先頭に追加してください
+// file: ファイル名
+// artist: イラスト製作者名（空欄でもOK）
 const galleryImages = [
-  "1.jpg",
-  "2.png",
-  "3.jpg"
-  // 例: "4.jpg",  ← 新しい画像はここに追加
+  {
+    file: "1.png",
+    artist: ""
+  },
+  {
+    file: "2.png",
+    artist: "U鳥さん(@ffgjm02)"
+  },
+  {
+    file: "3.png",
+    artist: "U鳥さん(@ffgjm02)"
+  }
+  // 例:
+  // {
+  //   file: "4.jpg",
+  //   artist: "新しい製作者名"
+  // },
 ];
