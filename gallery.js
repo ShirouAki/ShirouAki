@@ -3,6 +3,10 @@
 // artist: イラスト製作者名（空欄でもOK）
 const galleryImages = [
   {
+    file: "4.png",
+    artist: "にっちさん(@niche27_)"
+  },
+  {
     file: "1.png",
     artist: ""
   },
@@ -13,11 +17,8 @@ const galleryImages = [
   {
     file: "3.png",
     artist: "U鳥さん(@ffgjm02)"
-  },
-  {
-    file: "4.png",
-    artist: "にっちさん(@niche27_)"
   }
+
   // 例:
   // {
   //   file: "4.jpg",
