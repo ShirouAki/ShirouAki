@@ -57,22 +57,27 @@
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
+      gap: 24px;
     }
 
     .gallery-item {
-      border-radius: 12px;
+      background: var(--card);
+      border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--card);
       transition: all 0.35s ease;
-      aspect-ratio: 1 / 1;
     }
     .gallery-item:hover {
       transform: translateY(-6px);
       border-color: rgba(196, 181, 253, 0.4);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
     }
+
+    .gallery-item .img-wrap {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
     .gallery-item img {
       width: 100%;
       height: 100%;
@@ -82,6 +87,17 @@
     }
     .gallery-item:hover img {
       transform: scale(1.05);
+    }
+
+    .gallery-item .artist {
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .gallery-item .artist span {
+      color: var(--lavender-soft);
     }
 
     footer {
@@ -95,7 +111,7 @@
     @media (max-width: 600px) {
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: 16px;
       }
     }
   </style>
@@ -120,17 +136,32 @@
   <script>
     const container = document.getElementById('gallery-container');
     if (container && typeof galleryImages !== 'undefined') {
-      galleryImages.forEach(filename => {
-        const item = document.createElement('div');
-        item.className = 'gallery-item';
+      galleryImages.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+
+        // 画像部分
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'img-wrap';
 
         const img = document.createElement('img');
-        img.src = `gallery/${filename}`;
+        img.src = `gallery/${item.file}`;
         img.alt = 'ギャラリー画像';
         img.loading = 'lazy';
+        imgWrap.appendChild(img);
 
-        item.appendChild(img);
-        container.appendChild(item);
+        // 製作者名
+        const artist = document.createElement('div');
+        artist.className = 'artist';
+        if (item.artist && item.artist.trim() !== "") {
+          artist.innerHTML = `Illust: <span>${item.artist}</span>`;
+        } else {
+          artist.textContent = "Illust: —";
+        }
+
+        div.appendChild(imgWrap);
+        div.appendChild(artist);
+        container.appendChild(div);
       });
     }
   </script>
