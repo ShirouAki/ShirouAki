@@ -42,6 +42,11 @@
       50% { transform: translateX(-50%) translateY(10px); }
     }
 
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(40px);
@@ -157,6 +162,7 @@
       margin-top: 12px;
     }
 
+    /* プロフィール */
     .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -172,7 +178,6 @@
       transform: translateY(-4px);
       box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
     }
-
     .profile-card img {
       height: 260px;
       width: auto;
@@ -180,13 +185,11 @@
       border-radius: 12px;
       object-fit: contain;
       flex-shrink: 0;
-  /* border を削除しました */
       transition: transform 0.4s ease;
     }
     .profile-card:hover img {
       transform: scale(1.02);
     }
-
     .profile-info h2 {
       font-size: 1.4rem;
       font-weight: 500;
@@ -210,6 +213,46 @@
       line-height: 1.7;
     }
 
+    /* 配信ステータス */
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .status-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-indicator.live {
+      background: #ff4d4d;
+      box-shadow: 0 0 12px #ff4d4d;
+      animation: pulse 1.5s infinite;
+    }
+    .status-indicator.offline {
+      background: #666;
+    }
+    .status-text {
+      flex: 1;
+      min-width: 200px;
+    }
+    .status-text strong {
+      font-size: 1.2rem;
+      color: var(--lavender-soft);
+    }
+    .status-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* About */
     .about-text {
       font-size: 1.05rem;
       color: var(--text-muted);
@@ -227,17 +270,42 @@
       font-weight: 600;
       font-size: 0.95rem;
       transition: all 0.35s ease;
+      border: none;
+      cursor: pointer;
     }
     .btn-main:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 30px rgba(196, 181, 253, 0.4);
     }
 
+    /* 最新アーカイブ */
+    .archive-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* リンク */
     .links-grid {
       display: grid;
       gap: 12px;
     }
-
     .link-card {
       display: block;
       background: var(--card);
@@ -272,7 +340,6 @@
       gap: 14px;
       margin-bottom: 28px;
     }
-
     .gallery-preview-item {
       border-radius: 12px;
       overflow: hidden;
@@ -306,6 +373,7 @@
       transform: translateY(-3px);
     }
 
+    /* お問い合わせ */
     .contact-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -353,6 +421,7 @@
       .profile-card img { height: 220px; max-width: 160px; }
       .logo { max-width: 280px; }
       .gallery-preview { grid-template-columns: repeat(2, 1fr); }
+      .status-box { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -360,6 +429,7 @@
 
   <div class="fixed-bg"></div>
 
+  <!-- ヒーロー -->
   <section class="hero">
     <img src="logo.png" alt="紫狼あき ロゴ" class="logo">
     <img src="icon.jpg" alt="紫狼あき" class="avatar">
@@ -371,6 +441,7 @@
 
   <div class="content-wrapper">
 
+    <!-- プロフィール -->
     <section class="section" id="profile">
       <div class="section-title reveal">Profile</div>
       <div class="profile-card reveal">
@@ -387,6 +458,22 @@
       </div>
     </section>
 
+    <!-- 配信ステータス -->
+    <section class="section" id="status">
+      <div class="section-title reveal">Stream Status</div>
+      <div class="status-box reveal" id="twitch-status">
+        <div class="status-indicator offline" id="status-indicator"></div>
+        <div class="status-text">
+          <strong id="status-label">確認中...</strong>
+          <p id="status-detail">Twitchの状態を取得しています</p>
+        </div>
+        <a href="https://www.twitch.tv/shirou_aki" class="btn-main" id="status-button" target="_blank">
+          Twitchを開く
+        </a>
+      </div>
+    </section>
+
+    <!-- About -->
     <section class="section" id="about">
       <div class="section-title reveal">About</div>
       <p class="about-text reveal">
@@ -399,16 +486,32 @@
       </a>
     </section>
 
+    <!-- 最新アーカイブ -->
+    <section class="section" id="archive">
+      <div class="section-title reveal">Latest Archive</div>
+      <div class="archive-box reveal">
+        <div class="video-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/videoseries?list=UUwK2Rv-MpKqw-msfI-Ns3UA" 
+            title="最新アーカイブ"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p style="text-align: center; margin-top: 16px; color: var(--text-muted); font-size: 0.9rem;">
+          YouTubeの最新動画が自動で表示されます
+        </p>
+      </div>
+    </section>
+
+    <!-- Links -->
     <section class="section" id="links">
       <div class="section-title reveal">Links</div>
       <div class="links-grid">
         <a href="https://www.twitch.tv/shirou_aki" class="link-card reveal" target="_blank">
           <strong>Twitch</strong>
           <span>メインの配信場所</span>
-        </a>
-        <a href="https://www.youtube.com/channel/UCwK2Rv-MpKqw-msfI-Ns3UA" class="link-card reveal" target="_blank">
-          <strong>YouTube</strong>
-          <span>アーカイブ・同時配信</span>
         </a>
         <a href="https://x.com/V7Gse" class="link-card reveal" target="_blank">
           <strong>X (Twitter)</strong>
@@ -418,14 +521,18 @@
           <strong>Discord</strong>
           <span>コミュニティ</span>
         </a>
-          <a href="https://www.amazon.jp/hz/wishlist/ls/2HBEOML036BP6?ref_=wl_share" class="link-card reveal" target="_blank">
+        <a href="https://www.youtube.com/channel/UCwK2Rv-MpKqw-msfI-Ns3UA" class="link-card reveal" target="_blank">
+          <strong>YouTube</strong>
+          <span>アーカイブ・同時配信</span>
+        </a>
+        <a href="https://www.amazon.jp/hz/wishlist/ls/2HBEOML036BP6?ref_=wl_share" class="link-card reveal" target="_blank">
           <strong>Amazon ほしいものリスト</strong>
           <span>サポートはこちら</span>
         </a>
       </div>
     </section>
 
-    <!-- ギャラリープレビュー（最新3枚） -->
+    <!-- ギャラリープレビュー -->
     <section class="section" id="gallery">
       <div class="section-title reveal">Gallery</div>
       <div class="gallery-preview" id="gallery-preview"></div>
@@ -434,6 +541,7 @@
       </div>
     </section>
 
+    <!-- Contact -->
     <section class="section" id="contact">
       <div class="section-title reveal">Contact</div>
       <div class="contact-box reveal">
@@ -453,38 +561,68 @@
     </footer>
   </div>
 
-<script src="gallery.js"></script>
-<script>
-  // 最新3枚を表示
-  const previewContainer = document.getElementById('gallery-preview');
-  if (previewContainer && typeof galleryImages !== 'undefined') {
-    const latest = galleryImages.slice(0, 3);
-    latest.forEach(item => {
-      const div = document.createElement('div');
-      div.className = 'gallery-preview-item reveal';
+  <script src="gallery.js"></script>
+  <script>
+    // ギャラリープレビュー（最新3枚）
+    const previewContainer = document.getElementById('gallery-preview');
+    if (previewContainer && typeof galleryImages !== 'undefined') {
+      const latest = galleryImages.slice(0, 3);
+      latest.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'gallery-preview-item reveal';
+        const img = document.createElement('img');
+        img.src = `gallery/${item.file}`;
+        img.alt = 'ギャラリー画像';
+        img.loading = 'lazy';
+        div.appendChild(img);
+        previewContainer.appendChild(div);
+      });
+    }
 
-      const img = document.createElement('img');
-      img.src = `gallery/${item.file}`;
-      img.alt = 'ギャラリー画像';
-      img.loading = 'lazy';
+    // Twitch配信ステータス
+    async function checkTwitchStatus() {
+      const indicator = document.getElementById('status-indicator');
+      const label = document.getElementById('status-label');
+      const detail = document.getElementById('status-detail');
+      const button = document.getElementById('status-button');
 
-      div.appendChild(img);
-      previewContainer.appendChild(div);
-    });
-  }
+      try {
+        const res = await fetch('https://decapi.me/twitch/uptime/shirou_aki');
+        const text = await res.text();
 
-  // スクロールアニメーション
-  const reveals = document.querySelectorAll('.reveal');
-  const revealOnScroll = () => {
-    const windowHeight = window.innerHeight;
-    reveals.forEach(el => {
-      if (el.getBoundingClientRect().top < windowHeight - 80) {
-        el.classList.add('active');
+        if (text.toLowerCase().includes('offline') || text.includes('is offline')) {
+          indicator.className = 'status-indicator offline';
+          label.textContent = 'オフライン';
+          detail.textContent = '現在配信していません';
+          button.textContent = 'Twitchを開く';
+        } else {
+          indicator.className = 'status-indicator live';
+          label.textContent = '配信中！';
+          detail.textContent = `配信時間: ${text}`;
+          button.textContent = '配信を見に行く';
+        }
+      } catch (e) {
+        indicator.className = 'status-indicator offline';
+        label.textContent = '確認できませんでした';
+        detail.textContent = 'しばらくしてから再度お試しください';
       }
-    });
-  };
-  window.addEventListener('scroll', revealOnScroll);
-  window.addEventListener('load', revealOnScroll);
-</script>
+    }
+
+    checkTwitchStatus();
+    setInterval(checkTwitchStatus, 5 * 60 * 1000);
+
+    // スクロールアニメーション
+    const reveals = document.querySelectorAll('.reveal');
+    const revealOnScroll = () => {
+      const windowHeight = window.innerHeight;
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < windowHeight - 80) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script>
 </body>
 </html>
