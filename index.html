@@ -52,7 +52,7 @@
       transform: translateY(0);
     }
 
-    /* ===== 固定背景 ===== */
+    /* 固定背景 */
     .fixed-bg {
       position: fixed;
       top: 0;
@@ -65,7 +65,7 @@
       z-index: -1;
     }
 
-    /* ===== ヒーロー ===== */
+    /* ヒーロー */
     .hero {
       min-height: 100vh;
       display: flex;
@@ -131,18 +131,16 @@
       opacity: 0.8;
     }
 
-    /* ===== セクション共通（黒い背景で被さる） ===== */
+    /* コンテンツ部分 */
+    .content-wrapper {
+      background-color: var(--bg);
+      position: relative;
+    }
+
     .section {
       max-width: 780px;
       margin: 0 auto;
       padding: 90px 24px;
-      background-color: var(--bg); /* これが背景の上に被さる */
-    }
-
-    /* セクションの前後に黒い帯を入れて自然に被さるように */
-    .content-wrapper {
-      background-color: var(--bg);
-      position: relative;
     }
 
     .section-title {
@@ -162,305 +160,15 @@
       margin-top: 12px;
     }
 
-    /* プロフィールカード */
+    /* プロフィールカード（縦長画像対応） */
     .profile-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 32px;
       display: flex;
-      gap: 28px;
+      gap: 32px;
       align-items: center;
       transition: all 0.4s ease;
     }
-    .profile-card:hover {
-      border-color: rgba(196, 181, 253, 0.3);
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
-    }
-
-    .profile-card img {
-      width: 140px;
-      height: 140px;
-      border-radius: 16px;          /* 少し角丸に変更（全身絵向き） */
-      object-fit: cover;
-      object-position: top;
-      flex-shrink: 0;
-      border: 2px solid var(--lavender);
-      transition: transform 0.4s ease;
-    }
-    .profile-card:hover img {
-      transform: scale(1.03);
-    }
-
-    .profile-info h2 {
-      font-size: 1.4rem;
-      font-weight: 500;
-      color: var(--lavender-soft);
-      margin-bottom: 4px;
-    }
-    .profile-info .romaji {
-      font-size: 0.9rem;
-      color: var(--lavender-dark);
-      letter-spacing: 0.1em;
-      margin-bottom: 10px;
-    }
-    .profile-info .birthday {
-      font-size: 0.9rem;
-      color: var(--lavender);
-      margin-bottom: 12px;
-    }
-    .profile-info p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-    }
-
-    .about-text {
-      font-size: 1.05rem;
-      color: var(--text-muted);
-      margin-bottom: 36px;
-      line-height: 2;
-    }
-
-    .btn-main {
-      display: inline-block;
-      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
-      color: #0f0f14;
-      text-decoration: none;
-      padding: 14px 36px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: all 0.35s ease;
-    }
-    .btn-main:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(196, 181, 253, 0.4);
-    }
-
-    .links-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 22px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.35s ease;
-    }
-    .link-card:hover {
-      border-color: rgba(196, 181, 253, 0.4);
-      background: #1c1c26;
-      transform: translateX(10px);
-    }
-    .link-icon {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: #0f0f14;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-    .link-info strong {
-      display: block;
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-    .link-info span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .contact-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px;
-      text-align: center;
-    }
-    .contact-box p {
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      font-size: 0.95rem;
-    }
-    .contact-buttons {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn-outline {
-      display: inline-block;
-      border: 1.5px solid var(--lavender);
-      color: var(--lavender-soft);
-      text-decoration: none;
-      padding: 12px 28px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      transition: all 0.35s ease;
-    }
-    .btn-outline:hover {
-      background: rgba(196, 181, 253, 0.12);
-      transform: translateY(-3px);
-    }
-
-    footer {
-      text-align: center;
-      padding: 60px 20px 40px;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      background-color: var(--bg);
-    }
-
-    @media (max-width: 600px) {
-      .section { padding: 70px 20px; }
-      .profile-card { flex-direction: column; text-align: center; }
-      .logo { max-width: 280px; }
-      .profile-card img { width: 120px; height: 120px; }
-    }
-  </style>
-</head>
-<body>
-
-  <!-- 固定背景 -->
-  <div class="fixed-bg"></div>
-
-  <!-- ヒーロー -->
-  <section class="hero">
-    <img src="logo.png" alt="紫狼あき ロゴ" class="logo">
-    <img src="icon.jpg" alt="紫狼あき" class="avatar">
-    <h1>紫狼あき</h1>
-    <p class="romaji">ShirouAki</p>
-    <p class="tagline">Twitchでのんびりゲーム配信</p>
-    <div class="scroll-hint">SCROLL</div>
-  </section>
-
-  <!-- ここから下は黒い背景で被さる -->
-  <div class="content-wrapper">
-
-    <!-- プロフィール -->
-    <section class="section" id="profile">
-      <div class="section-title reveal">Profile</div>
-      <div class="profile-card reveal">
-        <img src="profile.png" alt="紫狼あき">
-        <div class="profile-info">
-          <h2>紫狼あき</h2>
-          <p class="romaji">ShirouAki</p>
-          <p class="birthday">誕生日：12月29日</p>
-          <p>
-            のんびりペースでゲームを楽しむ配信者です。<br>
-            気軽に見に来てくれると嬉しいです。
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about">
-      <div class="section-title reveal">About</div>
-      <p class="about-text reveal">
-        ゲームをのんびり楽しむ配信をしています。<br>
-        その日の気分でいろんなゲームをやります。<br>
-        一緒にゆっくり過ごしましょう。
-      </p>
-      <a href="https://www.twitch.tv/shirou_aki" class="btn-main reveal" target="_blank">
-        Twitchで見る
-      </a>
-    </section>
-
-    <!-- Links -->
-    <section class="section" id="links">
-      <div class="section-title reveal">Links</div>
-      <div class="links-grid">
-        <a href="https://www.twitch.tv/shirou_aki" class="link-card reveal" target="_blank">
-          <div class="link-icon">T</div>
-          <div class="link-info">
-            <strong>Twitch</strong>
-            <span>メインの配信場所</span>
-          </div>
-        </a>
-
-        <a href="https://x.com/V7Gse" class="link-card reveal" target="_blank">
-          <div class="link-icon">X</div>
-          <div class="link-info">
-            <strong>X (Twitter)</strong>
-            <span>配信告知・日常</span>
-          </div>
-        </a>
-
-        <a href="https://discord.gg/dm3hXXHqgg" class="link-card reveal" target="_blank">
-          <div class="link-icon">D</div>
-          <div class="link-info">
-            <strong>Discord</strong>
-            <span>コミュニティ</span>
-          </div>
-        </a>
-
-        <a href="https://www.youtube.com/channel/UCwK2Rv-MpKqw-msfI-Ns3UA" class="link-card reveal" target="_blank">
-          <div class="link-icon">Y</div>
-          <div class="link-info">
-            <strong>YouTube</strong>
-            <span>アーカイブ・同時配信</span>
-          </div>
-        </a>
-
-        <a href="https://www.amazon.jp/hz/wishlist/ls/2HBEOML036BP6?ref_=wl_share" class="link-card reveal" target="_blank">
-          <div class="link-icon">A</div>
-          <div class="link-info">
-            <strong>Amazon ほしいものリスト</strong>
-            <span>サポートはこちら</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section" id="contact">
-      <div class="section-title reveal">Contact</div>
-      <div class="contact-box reveal">
-        <p>
-          案件やご連絡はこちらまでお願いします。<br>
-          配信関連のみ対応しています。
-        </p>
-        <div class="contact-buttons">
-          <a href="https://x.com/V7Gse" class="btn-outline" target="_blank">XのDMで連絡</a>
-          <a href="mailto:shirouaki1229@gmail.com" class="btn-outline">メールで問い合わせ</a>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      © 2026 紫狼あき / ShirouAki
-    </footer>
-  </div>
-
-  <script>
-    const reveals = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-      const windowHeight = window.innerHeight;
-      reveals.forEach(el => {
-        const elementTop = el.getBoundingClientRect().top;
-        if (elementTop < windowHeight - 80) {
-          el.classList.add('active');
-        }
-      });
-    };
-    window.addEventListener('scroll', revealOnScroll);
-    window.addEventListener('load', revealOnScroll);
-  </script>
-
-</body>
-</html>
+    .
