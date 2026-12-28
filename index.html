@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>あなたの名前 | のんびりゲーム配信</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --card: #1a1a20;
+      --lavender: #b8a9e8;
+      --lavender-light: #d4c8f5;
+      --text: #e8e6f0;
+      --text-muted: #a09bb8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* ヘッダー */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--lavender);
+      object-fit: cover;
+      margin-bottom: 20px;
+      background: var(--card);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--lavender-light);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* セクション */
+    section {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(184, 169, 232, 0.15);
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--lavender);
+      margin-bottom: 16px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* ボタン */
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #9b8ad4, #b8a9e8);
+      color: #1a1a20;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      margin: 6px 4px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(184, 169, 232, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-light);
+    }
+
+    .btn-outline:hover {
+      background: rgba(184, 169, 232, 0.1);
+      box-shadow: none;
+    }
+
+    /* リンク一覧 */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(184, 169, 232, 0.06);
+      padding: 14px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s;
+    }
+
+    .link-item:hover {
+      background: rgba(184, 169, 232, 0.12);
+    }
+
+    .link-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--lavender);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: #1a1a20;
+      font-weight: bold;
+    }
+
+    /* 問い合わせ */
+    .contact-note {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ヘッダー -->
+    <header>
+      <!-- 自分のアイコン画像に差し替えてください -->
+      <img src="https://via.placeholder.com/120" alt="アイコン" class="avatar">
+      <h1>あなたの名前</h1>
+      <p class="subtitle">Twitchでのんびりゲーム配信してます</p>
+    </header>
+
+    <!-- 自己紹介 -->
+    <section>
+      <h2>About</h2>
+      <p>
+        のんびりペースでゲームを楽しむ配信をしています。<br>
+        気軽に見に来てくれると嬉しいです。
+      </p>
+      <div style="margin-top: 20px; text-align: center;">
+        <a href="https://www.twitch.tv/あなたのID" class="btn" target="_blank">Twitchで見る</a>
+      </div>
+    </section>
+
+    <!-- リンクまとめ -->
+    <section>
+      <h2>Links</h2>
+      <div class="links">
+        <a href="https://www.twitch.tv/あなたのID" class="link-item" target="_blank">
+          <div class="link-icon">T</div>
+          <div>
+            <strong>Twitch</strong><br>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">メインの配信場所</span>
+          </div>
+        </a>
+
+        <a href="https://x.com/あなたのID" class="link-item" target="_blank">
+          <div class="link-icon">X</div>
+          <div>
+            <strong>X (Twitter)</strong><br>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">配信告知など</span>
+          </div>
+        </a>
+
+        <a href="https://discord.gg/あなたの招待リンク" class="link-item" target="_blank">
+          <div class="link-icon">D</div>
+          <div>
+            <strong>Discord</strong><br>
+            <span style="font-size: 0.85rem; color: var(--text-muted);">コミュニティ</span>
+          </div>
+        </a>
+
+        <!-- 必要に応じて追加してください -->
+      </div>
+    </section>
+
+    <!-- 問い合わせ -->
+    <section>
+      <h2>Contact</h2>
+      <p class="contact-note">
+        案件やご連絡は以下までお願いします。<br>
+        （配信関連のみ対応しています）
+      </p>
+      <div style="text-align: center;">
+        <a href="mailto:あなたのメールアドレス@example.com" class="btn btn-outline">メールで問い合わせる</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 あなたの名前
+    </footer>
+  </div>
+</body>
+</html>
