@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>紫狼あき | Loading...</title>
+  <style>
+    :root {
+      --bg: #08080c;
+      --lavender: #c4b5fd;
+      --lavender-soft: #ddd6fe;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      font-family: "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    }
+
+    .loader {
+      text-align: center;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .logo {
+      max-width: 320px;
+      width: 80%;
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 1.2s ease-out 0.3s forwards;
+      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
+    }
+
+    .loading-text {
+      color: var(--lavender);
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      opacity: 0;
+      animation: fadeUp 1s ease-out 0.8s forwards;
+    }
+
+    .dots {
+      display: inline-block;
+      width: 40px;
+      text-align: left;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 画面全体がフェードアウトする用 */
+    body.fade-out {
+      animation: fadeOut 0.8s ease-in forwards;
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader">
+    <!-- ロゴを表示（なければテキストに変更してもOK） -->
+    <img src="logo.png" alt="紫狼あき" class="logo">
+    <div class="loading-text">
+      Loading<span class="dots">...</span>
+    </div>
+  </div>
+
+  <script>
+    // 2.5秒後にフェードアウトして mainpage.html に移動
+    setTimeout(() => {
+      document.body.classList.add('fade-out');
+      
+      setTimeout(() => {
+        window.location.href = 'mainpage.html';
+      }, 800); // フェードアウトの時間
+    }, 2500); // ロード画面を表示する時間（ミリ秒）
+  </script>
+
+</body>
+</html>
