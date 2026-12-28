@@ -13,10 +13,6 @@ const galleryImages = [
   {
     file: "2.png",
     artist: "U鳥さん(@ffgjm02)"
-  },
-  {
-    file: "1.png",
-    artist: ""
   }
 
   // 例:
