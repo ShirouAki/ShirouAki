@@ -160,4 +160,1448 @@
       top: 0;
       left: 0;
       width: 100%;
-      padding: 20px 
+      padding: 20px 24px;
+      display: flex;
+      justify-content: center;
+      z-index: 100;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      background: rgba(8, 8, 12, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(196, 181, 253, 0.15);
+      border-radius: 999px;
+      padding: 10px 28px 10px 18px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+      pointer-events: auto;
+      transition: all 0.4s ease;
+      max-width: 920px;
+      width: fit-content;
+    }
+
+    .header.scrolled .header-inner,
+    .header.force-bg .header-inner {
+      background: rgba(8, 8, 12, 0.88);
+      border-color: rgba(196, 181, 253, 0.25);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .header-logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .header-logo {
+      height: 34px;
+      opacity: 0.95;
+      transition: opacity 0.3s;
+    }
+
+    .header-logo:hover {
+      opacity: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--lavender-soft);
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+      position: relative;
+      padding: 4px 0;
+      transition: color 0.3s;
+    }
+
+    /* のりプロ風：ホバー時だけ下線 */
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--lavender);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ハンバーガー */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 110;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--lavender-soft);
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* モバイルメニュー */
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 280px;
+      height: 100vh;
+      background: rgba(8, 8, 12, 0.97);
+      backdrop-filter: blur(20px);
+      z-index: 105;
+      padding: 100px 30px 40px;
+      transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      border-left: 1px solid rgba(196, 181, 253, 0.1);
+    }
+    .mobile-nav.active {
+      right: 0;
+    }
+    .mobile-nav a {
+      display: block;
+      color: var(--lavender-soft);
+      text-decoration: none;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.08);
+    }
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 104;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+    .mobile-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ===== ページ切り替え ===== */
+    .page {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .page.active {
+      display: block;
+      opacity: 1;
+    }
+
+    /* ===== Reveal ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal.delay-1 { transition-delay: 0.12s; }
+    .reveal.delay-2 { transition-delay: 0.24s; }
+    .reveal.delay-3 { transition-delay: 0.36s; }
+
+    /* ===== 固定背景 ===== */
+    .fixed-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      background: 
+        linear-gradient(135deg, 
+          rgba(8, 8, 12, 0.75) 0%, 
+          rgba(12, 10, 20, 0.7) 40%,
+          rgba(8, 8, 18, 0.75) 100%),
+        url('bg.png') center/cover no-repeat;
+      background-size: cover, cover;
+      z-index: -2;
+      transition: background 0.8s ease;
+      animation: bgShift 28s ease-in-out infinite;
+    }
+    body.gallery-mode .fixed-bg {
+      background: 
+        linear-gradient(135deg, 
+          rgba(10, 8, 16, 0.78) 0%, 
+          rgba(14, 10, 24, 0.72) 40%,
+          rgba(12, 8, 22, 0.78) 100%),
+        url('bg.png') center/cover no-repeat;
+    }
+
+    /* ===== ヒーロー ===== */
+    .hero {
+      min-height: 100vh;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 2vw;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-right: 2vw;
+      z-index: 2;
+      transition: transform 0.15s ease-out;
+    }
+
+    .hero-logo-img {
+      max-width: 420px;
+      width: 38vw;
+      filter: drop-shadow(0 0 28px rgba(196, 181, 253, 0.45));
+      animation: fadeUp 1.2s ease-out 0.3s both;
+      will-change: transform;
+    }
+
+    .hero-right {
+      flex: 0 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+      transition: transform 0.15s ease-out;
+    }
+
+    .hero-character {
+      height: 98vh;
+      max-height: 1050px;
+      width: auto;
+      max-width: 52vw;
+      object-fit: contain;
+      object-position: bottom center;
+      filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
+      animation: fadeUp 1.2s ease-out 0.5s both;
+      user-select: none;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .hero-mobile-overlay {
+      display: none;
+      position: absolute;
+      bottom: 14%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 3;
+      pointer-events: none;
+      transition: transform 0.15s ease-out;
+    }
+
+    .hero-mobile-logo {
+      max-width: 320px;
+      width: 78%;
+      filter: drop-shadow(0 0 22px rgba(196, 181, 253, 0.55));
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--lavender-dark);
+      animation: bounce 2.2s ease-in-out infinite;
+      z-index: 5;
+    }
+
+    /* ===== コンテンツ ===== */
+    .content-wrapper {
+      background-color: var(--bg);
+      position: relative;
+    }
+    .section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 90px 24px;
+    }
+    .section-title {
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--lavender);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      font-weight: 500;
+      position: relative;
+    }
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--lavender);
+      margin-top: 12px;
+    }
+
+    /* プロフィール */
+    .profile-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      transition: all 0.45s ease;
+    }
+    .profile-card:hover {
+      border-color: rgba(196, 181, 253, 0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(196, 181, 253, 0.1);
+    }
+    .profile-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--lavender);
+      flex-shrink: 0;
+      transition: transform 0.45s ease;
+    }
+    .profile-card:hover img { transform: scale(1.04); }
+    .profile-info h2 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--lavender-soft);
+      margin-bottom: 4px;
+    }
+    .profile-info .romaji {
+      font-size: 0.9rem;
+      color: var(--lavender-dark);
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+    .profile-info .birthday {
+      font-size: 0.9rem;
+      color: var(--lavender);
+      margin-bottom: 14px;
+    }
+    .profile-info p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+
+    /* ステータス */
+    .status-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      transition: border-color 0.35s;
+    }
+    .status-box:hover { border-color: rgba(196, 181, 253, 0.3); }
+    .status-indicator {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .status-indicator.live {
+      background: #ff4d4d;
+      box-shadow: 0 0 12px #ff4d4d;
+      animation: pulse 1.5s infinite;
+    }
+    .status-indicator.offline { background: #666; }
+    .status-text { flex: 1; min-width: 200px; }
+    .status-text strong {
+      font-size: 1.2rem;
+      color: var(--lavender-soft);
+    }
+    .status-text p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ボタン */
+    .btn-main {
+      display: inline-block;
+      background: linear-gradient(135deg, #a78bfa, #c4b5fd);
+      color: #0f0f14;
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .btn-main::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      background: linear-gradient(135deg, #a78bfa, #c4b5fd, #a78bfa);
+      z-index: -1;
+      border-radius: 999px;
+      opacity: 0;
+      transition: opacity 0.4s;
+      filter: blur(10px);
+    }
+    .btn-main:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(196, 181, 253, 0.4);
+    }
+    .btn-main:hover::after { opacity: 0.65; }
+
+    .btn-more {
+      display: inline-block;
+      background: transparent;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-soft);
+      text-decoration: none;
+      padding: 12px 36px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: all 0.35s ease;
+    }
+    .btn-more:hover {
+      background: rgba(196, 181, 253, 0.15);
+      color: #fff;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(196, 181, 253, 0.25);
+      border-color: var(--lavender-soft);
+    }
+
+    /* YouTube横スクロール */
+    .youtube-scroll {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 4px 20px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .youtube-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .youtube-scroll::-webkit-scrollbar-track {
+      background: rgba(196, 181, 253, 0.08);
+      border-radius: 10px;
+    }
+    .youtube-scroll::-webkit-scrollbar-thumb {
+      background: rgba(196, 181, 253, 0.35);
+      border-radius: 10px;
+    }
+    .youtube-item {
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+    .youtube-item:hover {
+      border-color: rgba(196, 181, 253, 0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .youtube-item .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+    }
+    .youtube-item iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* リンク */
+    .links-grid { display: grid; gap: 12px; }
+    .link-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .link-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(196, 181, 253, 0.08), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .link-card:hover::before { opacity: 1; }
+    .link-card:hover {
+      border-color: rgba(196, 181, 253, 0.45);
+      background: #1c1c26;
+      transform: translateX(10px);
+      box-shadow: 0 8px 30px rgba(196, 181, 253, 0.12);
+    }
+    .link-card strong {
+      display: block;
+      font-weight: 500;
+      font-size: 1.05rem;
+      margin-bottom: 2px;
+      color: var(--lavender-soft);
+    }
+    .link-card span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ギャラリープレビュー */
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .gallery-preview-item {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 1 / 1;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    .gallery-preview-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    }
+    .gallery-preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-preview-item:hover img {
+      transform: scale(1.06);
+    }
+
+    /* ギャラリーページ */
+    .gallery-hero {
+      padding: 140px 20px 40px;
+      text-align: center;
+    }
+    .gallery-hero h1 {
+      font-size: clamp(1.8rem, 5vw, 2.4rem);
+      font-weight: 300;
+      letter-spacing: 0.18em;
+      color: var(--lavender-soft);
+      margin-bottom: 10px;
+    }
+    .gallery-hero p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+    }
+    .gallery-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 20px 100px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .gallery-item {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      transform: translateY(40px);
+      cursor: pointer;
+    }
+    .gallery-item.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .gallery-item:hover {
+      transform: translateY(-8px);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), 0 0 30px rgba(196, 181, 253, 0.1);
+    }
+    .gallery-item .img-wrap {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item .img-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 12, 0.4), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .gallery-item:hover .img-wrap::after { opacity: 1; }
+    .gallery-item .artist {
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .gallery-item:hover .artist {
+      background: rgba(196, 181, 253, 0.04);
+    }
+    .gallery-item .artist span {
+      color: var(--lavender-soft);
+    }
+
+    /* ライトボックス */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 12, 0.92);
+      backdrop-filter: blur(10px);
+      z-index: 200;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s ease;
+      padding: 20px;
+    }
+    .lightbox.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 85vh;
+      position: relative;
+      transform: scale(0.92);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .lightbox.active .lightbox-content { transform: scale(1); }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      display: block;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: -40px;
+      right: 0;
+      background: none;
+      border: none;
+      color: var(--lavender-soft);
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: color 0.3s, transform 0.3s;
+    }
+    .lightbox-close:hover {
+      color: #fff;
+      transform: rotate(90deg);
+    }
+    .lightbox-artist {
+      text-align: center;
+      margin-top: 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .lightbox-artist span { color: var(--lavender-soft); }
+
+    /* コンタクト */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      text-align: center;
+      transition: border-color 0.35s;
+    }
+    .contact-box:hover { border-color: rgba(196, 181, 253, 0.3); }
+    .contact-box p {
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .contact-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--lavender);
+      color: var(--lavender-soft);
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      transition: all 0.35s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(196, 181, 253, 0.12);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(196, 181, 253, 0.15);
+    }
+
+    footer {
+      text-align: center;
+      padding: 60px 20px 40px;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      background-color: var(--bg);
+    }
+
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 900px) {
+      .hero {
+        height: 100svh;
+        min-height: 100svh;
+        padding: 0;
+        justify-content: center;
+      }
+      .hero-left {
+        display: none;
+      }
+      .hero-right {
+        width: 100%;
+        height: 100%;
+        justify-content: center;
+        align-items: flex-end;
+      }
+      .hero-character {
+        height: 78svh;
+        max-height: none;
+        max-width: 100%;
+        width: auto;
+        object-position: bottom center;
+      }
+      .hero-mobile-overlay {
+        display: block;
+        bottom: 12%;
+      }
+      .scroll-hint {
+        bottom: 22px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 14px 16px;
+      }
+      .header-inner {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px 16px;
+        gap: 12px;
+      }
+      .nav-links {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .youtube-item {
+        flex: 0 0 280px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 70px 20px;
+      }
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+      .profile-card img {
+        width: 120px;
+        height: 120px;
+      }
+      .status-box {
+        flex-direction: column;
+        text-align: center;
+      }
+      .gallery-preview {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+      .hero-character {
+        height: 74svh;
+      }
+      .hero-mobile-logo {
+        max-width: 290px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-character {
+        height: 70svh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ローディング -->
+  <div id="loader">
+    <canvas id="loader-particles"></canvas>
+    <div class="loader-content">
+      <img src="logo.png" alt="紫狼あき" class="loader-logo">
+      <div class="loader-text">LOADING</div>
+      <div class="progress-wrap">
+        <div class="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="bg-particles"></canvas>
+  <div class="cursor-glow" id="cursor-glow"></div>
+  <div class="fixed-bg"></div>
+
+  <!-- ヘッダー（カプセル型） -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#home" class="header-logo-link">
+        <img src="logo.png" alt="紫狼あき" class="header-logo">
+      </a>
+
+      <nav class="nav-links">
+        <a href="#home" data-page="home">Home</a>
+        <a href="#profile" data-page="home">Profile</a>
+        <a href="#links" data-page="home">Links</a>
+        <a href="#gallery" data-page="gallery">Gallery</a>
+        <a href="#contact" data-page="home">Contact</a>
+      </nav>
+
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- モバイルメニュー -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav">
+    <a href="#home" data-page="home">Home</a>
+    <a href="#profile" data-page="home">Profile</a>
+    <a href="#links" data-page="home">Links</a>
+    <a href="#gallery" data-page="gallery">Gallery</a>
+    <a href="#status" data-page="home">Status</a>
+    <a href="#contact" data-page="home">Contact</a>
+  </nav>
+
+  <!-- ========== HOME ========== -->
+  <div id="home" class="page">
+    <section class="hero" id="hero">
+      <div class="hero-left" id="hero-left">
+        <img src="logo.png" alt="紫狼あき" class="hero-logo-img" id="hero-logo">
+      </div>
+
+      <div class="hero-right" id="hero-right">
+        <img src="profile.png" alt="紫狼あき" class="hero-character" id="hero-character">
+      </div>
+
+      <div class="hero-mobile-overlay" id="hero-mobile-overlay">
+        <img src="logo.png" alt="紫狼あき" class="hero-mobile-logo">
+      </div>
+
+      <div class="scroll-hint">SCROLL</div>
+    </section>
+
+    <div class="content-wrapper">
+      <!-- Profile -->
+      <section class="section" id="profile">
+        <div class="section-title reveal">Profile</div>
+        <div class="profile-card reveal delay-1">
+          <img src="icon.jpg" alt="紫狼あき">
+          <div class="profile-info">
+            <h2>紫狼あき</h2>
+            <p class="romaji">ShirouAki</p>
+            <p class="birthday">誕生日：12月29日</p>
+            <p>
+              のんびりペースでゲームを楽しむ配信者です。<br>
+              その日の気分でいろんなゲームをやります。<br>
+              気軽に見に来てくれると嬉しいです。<br>
+              一緒にゆっくり過ごしましょう。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <section class="section" id="status">
+        <div class="section-title reveal">Stream Status</div>
+        <div class="status-box reveal delay-1">
+          <div class="status-indicator offline" id="status-indicator"></div>
+          <div class="status-text">
+            <strong id="status-label">確認中...</strong>
+            <p id="status-detail">Twitchの状態を取得しています</p>
+          </div>
+          <a href="https://www.twitch.tv/shirou_aki" class="btn-main" id="status-button" target="_blank">
+            Twitchを開く
+          </a>
+        </div>
+      </section>
+
+      <!-- YouTube -->
+      <section class="section" id="archive">
+        <div class="section-title reveal">Latest Videos</div>
+        <div class="youtube-scroll reveal delay-1" id="youtube-scroll">
+          <div style="color: var(--text-muted); padding: 40px; text-align: center; width: 100%;">
+            動画を読み込み中...
+          </div>
+        </div>
+      </section>
+
+      <!-- Links -->
+      <section class="section" id="links">
+        <div class="section-title reveal">Links</div>
+        <div class="links-grid">
+          <a href="https://www.twitch.tv/shirou_aki" class="link-card reveal delay-1" target="_blank">
+            <strong>Twitch</strong>
+            <span>メインの配信場所</span>
+          </a>
+          <a href="https://www.youtube.com/channel/UCwK2Rv-MpKqw-msfI-Ns3UA" class="link-card reveal delay-1" target="_blank">
+            <strong>YouTube</strong>
+            <span>アーカイブ・同時配信</span>
+          </a>
+          <a href="https://x.com/V7Gse" class="link-card reveal delay-2" target="_blank">
+            <strong>X (Twitter)</strong>
+            <span>配信告知・日常</span>
+          </a>
+          <a href="https://discord.gg/dm3hXXHqgg" class="link-card reveal delay-2" target="_blank">
+            <strong>Discord</strong>
+            <span>コミュニティ</span>
+          </a>
+          <a href="https://www.amazon.jp/hz/wishlist/ls/2HBEOML036BP6?ref_=wl_share" class="link-card reveal delay-3" target="_blank">
+            <strong>Amazon ほしいものリスト</strong>
+            <span>サポートはこちら</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Gallery Preview -->
+      <section class="section" id="gallery-preview-section">
+        <div class="section-title reveal">Gallery</div>
+        <div class="gallery-preview" id="gallery-preview"></div>
+        <div style="text-align: center; margin-top: 8px;">
+          <a href="#gallery" class="btn-more reveal delay-1">もっと見る</a>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section" id="contact">
+        <div class="section-title reveal">Contact</div>
+        <div class="contact-box reveal delay-1">
+          <p>
+            案件やご連絡はこちらまでお願いします。<br>
+            配信関連のみ対応しています。
+          </p>
+          <div class="contact-buttons">
+            <a href="https://x.com/V7Gse" class="btn-outline" target="_blank">XのDMで連絡</a>
+            <a href="mailto:shirouaki1229@gmail.com" class="btn-outline">メールで問い合わせ</a>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 紫狼あき / ShirouAki
+      </footer>
+    </div>
+  </div>
+
+  <!-- ========== GALLERY ========== -->
+  <div id="gallery" class="page">
+    <div class="gallery-hero">
+      <h1>Gallery</h1>
+      <p>紫狼あき</p>
+    </div>
+    <div class="gallery-container">
+      <div class="gallery-grid" id="gallery-container"></div>
+    </div>
+    <footer>
+      © 2026 紫狼あき / ShirouAki
+    </footer>
+  </div>
+
+  <!-- ライトボックス -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close">×</button>
+      <img src="" alt="ギャラリー画像" id="lightbox-img">
+      <div class="lightbox-artist" id="lightbox-artist"></div>
+    </div>
+  </div>
+
+  <script src="gallery.js"></script>
+  <script>
+    // ===== YouTube API設定 =====
+    const YOUTUBE_API_KEY = 'AIzaSyBCo0g8Z2Bauk1SPpqAZFYaJN12L0taA6Q';
+    const CHANNEL_ID = 'UCwK2Rv-MpKqw-msfI-Ns3UA';
+    const MAX_RESULTS = 6;
+
+    // ===== ローディング =====
+    window.addEventListener('load', () => {
+      const loaderCanvas = document.getElementById('loader-particles');
+      const loaderCtx = loaderCanvas.getContext('2d');
+      let loaderParticles = [];
+
+      function resizeLoader() {
+        loaderCanvas.width = window.innerWidth;
+        loaderCanvas.height = window.innerHeight;
+      }
+      resizeLoader();
+
+      class LoaderParticle {
+        constructor() { this.reset(); }
+        reset() {
+          this.x = Math.random() * loaderCanvas.width;
+          this.y = Math.random() * loaderCanvas.height;
+          this.size = Math.random() * 2 + 0.5;
+          this.speedY = Math.random() * 0.4 + 0.1;
+          this.opacity = Math.random() * 0.5 + 0.1;
+        }
+        update() {
+          this.y -= this.speedY;
+          if (this.y < -10) {
+            this.y = loaderCanvas.height + 10;
+            this.x = Math.random() * loaderCanvas.width;
+          }
+        }
+        draw() {
+          loaderCtx.beginPath();
+          loaderCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+          loaderCtx.fillStyle = `rgba(196, 181, 253, ${this.opacity})`;
+          loaderCtx.fill();
+        }
+      }
+
+      for (let i = 0; i < 60; i++) loaderParticles.push(new LoaderParticle());
+
+      function animateLoader() {
+        if (!document.getElementById('loader').classList.contains('fade-out')) {
+          loaderCtx.clearRect(0, 0, loaderCanvas.width, loaderCanvas.height);
+          loaderParticles.forEach(p => { p.update(); p.draw(); });
+          requestAnimationFrame(animateLoader);
+        }
+      }
+      animateLoader();
+
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('fade-out');
+        showPage();
+        loadLatestYouTubeVideos();
+      }, 3200);
+    });
+
+    // ===== YouTube最新動画取得 =====
+    async function loadLatestYouTubeVideos() {
+      const container = document.getElementById('youtube-scroll');
+      if (!container) return;
+
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?key=${YOUTUBE_API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=${MAX_RESULTS}&type=video`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.items || data.items.length === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted);padding:40px;text-align:center;width:100%;">動画が見つかりませんでした</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        data.items.forEach(item => {
+          const videoId = item.id.videoId;
+          const title = item.snippet.title;
+
+          const div = document.createElement('div');
+          div.className = 'youtube-item';
+          div.innerHTML = `
+            <div class="video-wrapper">
+              <iframe 
+                src="https://www.youtube.com/embed/${videoId}" 
+                title="${title}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (error) {
+        console.error('YouTube API Error:', error);
+        container.innerHTML = `
+          <div style="color:var(--text-muted);padding:40px;text-align:center;width:100%;">
+            動画の取得に失敗しました<br>
+            <a href="https://www.youtube.com/channel/${CHANNEL_ID}" target="_blank" style="color:var(--lavender);">YouTubeチャンネルを見る</a>
+          </div>`;
+      }
+    }
+
+    // ===== ハンバーガーメニュー =====
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobile-nav');
+    const mobileOverlay = document.getElementById('mobile-overlay');
+
+    function toggleMenu() {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('active');
+      mobileOverlay.classList.toggle('active');
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    mobileOverlay.addEventListener('click', toggleMenu);
+
+    document.querySelectorAll('.mobile-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileNav.classList.remove('active');
+        mobileOverlay.classList.remove('active');
+      });
+    });
+
+    // ===== ページ切り替え =====
+    function showPage() {
+      const hash = window.location.hash.slice(1) || 'home';
+      const pages = document.querySelectorAll('.page');
+
+      pages.forEach(page => page.classList.remove('active'));
+
+      if (hash === 'gallery') {
+        document.body.classList.add('gallery-mode');
+        document.getElementById('gallery').classList.add('active');
+        document.getElementById('header').classList.add('force-bg');
+        setTimeout(revealGalleryItems, 50);
+      } else {
+        document.body.classList.remove('gallery-mode');
+        document.getElementById('home').classList.add('active');
+        document.getElementById('header').classList.remove('force-bg');
+
+        if (hash && hash !== 'home') {
+          setTimeout(() => {
+            const target = document.getElementById(hash);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 100);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('hashchange', showPage);
+
+    // ===== ギャラリー生成 =====
+    const galleryContainer = document.getElementById('gallery-container');
+    if (galleryContainer && typeof galleryImages !== 'undefined') {
+      galleryImages.forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = 'gallery-item';
+        div.style.transitionDelay = `${(index % 6) * 0.06}s`;
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'img-wrap';
+
+        const img = document.createElement('img');
+        img.src = `gallery/${item.file}`;
+        img.alt = 'ギャラリー画像';
+        img.loading = 'lazy';
+        imgWrap.appendChild(img);
+
+        const artist = document.createElement('div');
+        artist.className = 'artist';
+        if (item.artist && item.artist.trim() !== "") {
+          artist.innerHTML = `Illust: <span>${item.artist}</span>`;
+        } else {
+          artist.textContent = "Illust: —";
+        }
+
+        div.appendChild(imgWrap);
+        div.appendChild(artist);
+        galleryContainer.appendChild(div);
+
+        div.addEventListener('click', () => openLightbox(item));
+      });
+    }
+
+    // ===== ギャラリープレビュー =====
+    const previewContainer = document.getElementById('gallery-preview');
+    if (previewContainer && typeof galleryImages !== 'undefined') {
+      galleryImages.slice(0, 3).forEach((item, index) => {
+        const div = document.createElement('div');
+        div.className = `gallery-preview-item reveal delay-${(index % 3) + 1}`;
+        const img = document.createElement('img');
+        img.src = `gallery/${item.file}`;
+        img.alt = 'ギャラリー画像';
+        img.loading = 'lazy';
+        div.appendChild(img);
+        previewContainer.appendChild(div);
+
+        div.addEventListener('click', () => {
+          window.location.hash = 'gallery';
+        });
+      });
+    }
+
+    function revealGalleryItems() {
+      document.querySelectorAll('.gallery-item').forEach(el => {
+        el.classList.add('active');
+      });
+    }
+
+    // ===== ライトボックス =====
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxArtist = document.getElementById('lightbox-artist');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function openLightbox(item) {
+      lightboxImg.src = `gallery/${item.file}`;
+      if (item.artist && item.artist.trim() !== "") {
+        lightboxArtist.innerHTML = `Illust: <span>${item.artist}</span>`;
+      } else {
+        lightboxArtist.textContent = "Illust: —";
+      }
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ===== Twitchステータス =====
+    async function checkTwitchStatus() {
+      const indicator = document.getElementById('status-indicator');
+      const label = document.getElementById('status-label');
+      const detail = document.getElementById('status-detail');
+      const button = document.getElementById('status-button');
+
+      try {
+        const res = await fetch('https://decapi.me/twitch/uptime/shirou_aki');
+        const text = await res.text();
+
+        if (text.toLowerCase().includes('offline') || text.includes('is offline')) {
+          indicator.className = 'status-indicator offline';
+          label.textContent = 'オフライン';
+          detail.textContent = '現在配信していません';
+          button.textContent = 'Twitchを開く';
+        } else {
+          indicator.className = 'status-indicator live';
+          label.textContent = '配信中！';
+          detail.textContent = `配信時間: ${text}`;
+          button.textContent = '配信を見に行く';
+        }
+      } catch (e) {
+        indicator.className = 'status-indicator offline';
+        label.textContent = '確認できませんでした';
+        detail.textContent = 'しばらくしてから再度お試しください';
+      }
+    }
+    checkTwitchStatus();
+    setInterval(checkTwitchStatus, 5 * 60 * 1000);
+
+    // ===== 背景パーティクル =====
+    const bgCanvas = document.getElementById('bg-particles');
+    const bgCtx = bgCanvas.getContext('2d');
+    let bgParticles = [];
+
+    function resizeBg() {
+      bgCanvas.width = window.innerWidth;
+      bgCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeBg);
+    resizeBg();
+
+    class BgParticle {
+      constructor() { this.reset(); }
+      reset() {
+        this.x = Math.random() * bgCanvas.width;
+        this.y = Math.random() * bgCanvas.height;
+        this.size = Math.random() * 1.8 + 0.4;
+        this.speedY = Math.random() * 0.28 + 0.06;
+        this.speedX = (Math.random() - 0.5) * 0.18;
+        this.opacity = Math.random() * 0.45 + 0.05;
+      }
+      update() {
+        this.y -= this.speedY;
+        this.x += this.speedX;
+        if (this.y < -10) {
+          this.reset();
+          this.y = bgCanvas.height + 10;
+        }
+      }
+      draw() {
+        bgCtx.beginPath();
+        bgCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        bgCtx.fillStyle = `rgba(196, 181, 253, ${this.opacity})`;
+        bgCtx.fill();
+      }
+    }
+
+    for (let i = 0; i < 70; i++) bgParticles.push(new BgParticle());
+
+    function animateBg() {
+      bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+      bgParticles.forEach(p => { p.update(); p.draw(); });
+      requestAnimationFrame(animateBg);
+    }
+    animateBg();
+
+    // ===== マウスグロー =====
+    const glow = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      glow.style.left = e.clientX + 'px';
+      glow.style.top = e.clientY + 'px';
+    });
+
+    // ===== ヘッダー =====
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60 || window.location.hash === '#gallery') {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // ===== スクロールアニメ =====
+    const reveals = document.querySelectorAll('#home .reveal');
+    const revealOnScroll = () => {
+      reveals.forEach(el => {
+        if (el.getBoundingClientRect().top < window.innerHeight - 90) {
+          el.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // ===== マウス追従パララックス（PCのみ） =====
+    const heroLeft = document.getElementById('hero-left');
+    const heroRight = document.getElementById('hero-right');
+    const heroMobileOverlay = document.getElementById('hero-mobile-overlay');
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      if (window.innerWidth <= 900) return;
+
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animateParallax() {
+      currentX += (mouseX - currentX) * 0.06;
+      currentY += (mouseY - currentY) * 0.06;
+
+      if (window.innerWidth > 900) {
+        if (heroLeft) {
+          heroLeft.style.transform = `translate(${currentX * 18}px, ${currentY * 12}px)`;
+        }
+        if (heroRight) {
+          heroRight.style.transform = `translate(${currentX * -12}px, ${currentY * 8}px)`;
+        }
+      } else {
+        if (heroLeft) heroLeft.style.transform = '';
+        if (heroRight) heroRight.style.transform = '';
+        if (heroMobileOverlay) heroMobileOverlay.style.transform = '';
+      }
+
+      requestAnimationFrame(animateParallax);
+    }
+    animateParallax();
+  </script>
+</body>
+</html>
