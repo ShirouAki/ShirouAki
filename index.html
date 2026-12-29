@@ -417,32 +417,34 @@
       flex: 0 0 auto;
       height: 100%;
       display: flex;
-      align-items: flex-end;
+      align-items: flex-end; /* 下に寄せる */
       justify-content: center;
       position: relative;
       z-index: 1;
       transition: transform 0.15s ease-out;
+      padding-bottom: 0;
     }
 
-    /* PC：もっと下寄り（太もも〜足元寄り） */
+    /* PC：大幅に下に下げる + 顔が切れないように */
     .hero-character {
-      height: 115vh;
-      max-height: 1250px;
+      height: 98vh;                 /* 高さを抑えて頭が切れにくく */
+      max-height: 1050px;
       width: auto;
-      max-width: 60vw;
+      max-width: 55vw;
       object-fit: cover;
-      object-position: center 42%; /* 下寄りに調整 */
+      object-position: center 25%;  /* 顔を優先しつつ下寄り */
       filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
       animation: fadeUp 1.2s ease-out 0.5s both, float-soft 6.2s ease-in-out infinite 1.8s;
       user-select: none;
       pointer-events: none;
       will-change: transform;
+      margin-bottom: -2vh;          /* さらに下に押し出す */
     }
 
     .hero-mobile-overlay {
       display: none;
       position: absolute;
-      bottom: 12%;
+      bottom: 11%;
       left: 0;
       right: 0;
       text-align: center;
@@ -452,8 +454,8 @@
     }
 
     .hero-mobile-logo {
-      max-width: 320px;
-      width: 78%;
+      max-width: 300px;
+      width: 75%;
       filter: drop-shadow(0 0 22px rgba(196, 181, 253, 0.55));
       animation: float 5.8s ease-in-out infinite;
     }
@@ -976,22 +978,23 @@
         align-items: flex-end;
       }
 
-      /* スマホ：上下が切れないように調整（744×1220対応） */
+      /* スマホ：上下が切れないように大幅調整 */
       .hero-character {
-        height: 82svh;               /* 高さを抑えて上下の切れを軽減 */
+        height: 78svh;                /* 高さをさらに抑える */
         max-height: none;
         max-width: 100%;
         width: 100%;
         object-fit: cover;
-        object-position: center 28%; /* バランスの良い位置 */
+        object-position: center 22%;  /* 顔を優先 */
+        margin-bottom: 0;
       }
 
       .hero-mobile-overlay {
         display: block;
-        bottom: 11%;
+        bottom: 10%;
       }
       .scroll-hint {
-        bottom: 20px;
+        bottom: 18px;
       }
     }
 
@@ -1040,18 +1043,18 @@
         gap: 14px;
       }
       .hero-character {
-        height: 80svh;
-        object-position: center 26%;
+        height: 76svh;
+        object-position: center 20%;
       }
       .hero-mobile-logo {
-        max-width: 290px;
+        max-width: 280px;
       }
     }
 
     @media (max-width: 400px) {
       .hero-character {
-        height: 78svh;
-        object-position: center 24%;
+        height: 74svh;
+        object-position: center 18%;
       }
     }
   </style>
