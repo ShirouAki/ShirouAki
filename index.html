@@ -173,7 +173,6 @@
     .header.force-bg {
       background: rgba(8, 8, 12, 0.92);
       backdrop-filter: blur(16px);
-      /* border-bottom を削除して白い線を解消 */
     }
     .header-logo {
       height: 36px;
@@ -182,7 +181,6 @@
     }
     .header-logo:hover { opacity: 1; }
 
-    /* メニュー（常にラベンダー・装飾なし） */
     .nav-links {
       display: flex;
       gap: 28px;
@@ -194,7 +192,6 @@
       letter-spacing: 0.12em;
     }
 
-    /* ハンバーガー */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -220,7 +217,6 @@
       transform: translateY(-8px) rotate(-45deg);
     }
 
-    /* モバイルメニュー */
     .mobile-nav {
       position: fixed;
       top: 0;
@@ -285,7 +281,7 @@
     .reveal.delay-2 { transition-delay: 0.24s; }
     .reveal.delay-3 { transition-delay: 0.36s; }
 
-    /* ===== 固定背景（ページごとに色変更） ===== */
+    /* ===== 固定背景 ===== */
     .fixed-bg {
       position: fixed;
       top: 0;
@@ -312,54 +308,75 @@
         url('bg.png') center/cover no-repeat;
     }
 
-    /* ===== ヒーロー ===== */
+    /* ===== ヒーロー（新レイアウト） ===== */
     .hero {
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
-      text-align: center;
-      padding: 40px 20px;
+      justify-content: space-between;
       position: relative;
+      padding: 0;
+      overflow: hidden;
     }
-    .logo {
-      max-width: 380px;
+
+    /* 左サイド（PC用ロゴ） */
+    .hero-left {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 3vw 0 4vw;
+      z-index: 2;
+    }
+
+    .hero-logo-img {
+      max-width: 440px;
       width: 90%;
-      margin-bottom: 28px;
-      filter: drop-shadow(0 0 20px rgba(196, 181, 253, 0.3));
-      animation: fadeUp 1s ease-out 0.2s both;
+      filter: drop-shadow(0 0 28px rgba(196, 181, 253, 0.45));
+      animation: fadeUp 1.2s ease-out 0.3s both;
     }
-    .avatar {
-      width: 130px;
-      height: 130px;
-      border-radius: 50%;
-      border: 2.5px solid var(--lavender);
-      object-fit: cover;
-      margin-bottom: 24px;
-      animation: fadeUp 1s ease-out 0.5s both, softGlow 4s ease-in-out infinite 1.5s;
+
+    /* 右サイド（キャラクター） */
+    .hero-right {
+      flex: 1.15;
+      height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 1;
     }
-    .hero h1 {
-      font-size: clamp(1.8rem, 5vw, 2.6rem);
-      font-weight: 300;
-      letter-spacing: 0.15em;
-      color: var(--lavender-soft);
-      margin-bottom: 8px;
-      animation: fadeUp 1s ease-out 0.7s both;
+
+    .hero-character {
+      height: 94vh;
+      max-height: 980px;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom right;
+      filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
+      animation: fadeUp 1.2s ease-out 0.5s both;
+      user-select: none;
+      pointer-events: none;
     }
-    .hero .romaji {
-      font-size: 0.95rem;
-      color: var(--lavender-dark);
-      letter-spacing: 0.25em;
-      margin-bottom: 12px;
-      animation: fadeUp 1s ease-out 0.85s both;
+
+    /* モバイル用オーバーレイロゴ */
+    .hero-mobile-overlay {
+      display: none;
+      position: absolute;
+      bottom: 16%;
+      left: 0;
+      right: 0;
+      text-align: center;
+      z-index: 3;
+      pointer-events: none;
     }
-    .hero .tagline {
-      font-size: 0.95rem;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      animation: fadeUp 1s ease-out 1s both;
+
+    .hero-mobile-logo {
+      max-width: 340px;
+      width: 82%;
+      filter: drop-shadow(0 0 22px rgba(196, 181, 253, 0.55));
     }
+
     .scroll-hint {
       position: absolute;
       bottom: 36px;
@@ -369,6 +386,7 @@
       letter-spacing: 0.25em;
       color: var(--lavender-dark);
       animation: bounce 2.2s ease-in-out infinite;
+      z-index: 5;
     }
 
     /* ===== コンテンツ ===== */
@@ -416,15 +434,15 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(196, 181, 253, 0.1);
     }
     .profile-card img {
-      height: 260px;
-      width: auto;
-      max-width: 180px;
-      border-radius: 12px;
-      object-fit: contain;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--lavender);
       flex-shrink: 0;
       transition: transform 0.45s ease;
     }
-    .profile-card:hover img { transform: scale(1.03); }
+    .profile-card:hover img { transform: scale(1.04); }
     .profile-info h2 {
       font-size: 1.4rem;
       font-weight: 500;
@@ -844,18 +862,50 @@
       background-color: var(--bg);
     }
 
-    /* レスポンシブ */
+    /* ===== レスポンシブ ===== */
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+      }
+
+      .hero-left {
+        display: none;
+      }
+
+      .hero-right {
+        flex: none;
+        width: 100%;
+        height: 100vh;
+        justify-content: center;
+        align-items: flex-end;
+      }
+
+      .hero-character {
+        height: 88vh;
+        max-height: none;
+        width: auto;
+        max-width: 100%;
+        object-position: bottom center;
+      }
+
+      .hero-mobile-overlay {
+        display: block;
+      }
+    }
+
     @media (max-width: 768px) {
       .header { padding: 14px 20px; }
       .nav-links { display: none; }
       .hamburger { display: flex; }
       .youtube-item { flex: 0 0 280px; }
     }
+
     @media (max-width: 600px) {
       .section { padding: 70px 20px; }
       .profile-card { flex-direction: column; text-align: center; }
-      .profile-card img { height: 220px; max-width: 160px; }
-      .logo { max-width: 280px; }
+      .profile-card img { width: 120px; height: 120px; }
       .status-box { flex-direction: column; text-align: center; }
       .gallery-preview {
         grid-template-columns: repeat(2, 1fr);
@@ -863,6 +913,18 @@
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 14px;
+      }
+      .hero-character {
+        height: 82vh;
+      }
+      .hero-mobile-logo {
+        max-width: 300px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero-character {
+        height: 78vh;
       }
     }
   </style>
@@ -919,12 +981,23 @@
 
   <!-- ========== HOME ========== -->
   <div id="home" class="page">
+    <!-- 新ヒーロー -->
     <section class="hero">
-      <img src="logo.png" alt="紫狼あき ロゴ" class="logo">
-      <img src="icon.jpg" alt="紫狼あき" class="avatar">
-      <h1>紫狼あき</h1>
-      <p class="romaji">ShirouAki</p>
-      <p class="tagline">Twitchでのんびりゲーム配信</p>
+      <!-- PC用 左側ロゴ -->
+      <div class="hero-left">
+        <img src="logo.png" alt="紫狼あき" class="hero-logo-img">
+      </div>
+
+      <!-- 右側キャラクター（プロフィールで使っていたイラスト） -->
+      <div class="hero-right">
+        <img src="profile.png" alt="紫狼あき" class="hero-character">
+      </div>
+
+      <!-- スマホ用オーバーレイロゴ -->
+      <div class="hero-mobile-overlay">
+        <img src="logo.png" alt="紫狼あき" class="hero-mobile-logo">
+      </div>
+
       <div class="scroll-hint">SCROLL</div>
     </section>
 
@@ -933,7 +1006,8 @@
       <section class="section" id="profile">
         <div class="section-title reveal">Profile</div>
         <div class="profile-card reveal delay-1">
-          <img src="profile.png" alt="紫狼あき">
+          <!-- 以前ヒーローにあったアイコン -->
+          <img src="icon.jpg" alt="紫狼あき">
           <div class="profile-info">
             <h2>紫狼あき</h2>
             <p class="romaji">ShirouAki</p>
@@ -963,7 +1037,7 @@
         </div>
       </section>
 
-      <!-- YouTube横スクロール（API自動更新） -->
+      <!-- YouTube横スクロール -->
       <section class="section" id="archive">
         <div class="section-title reveal">Latest Videos</div>
         <div class="youtube-scroll reveal delay-1" id="youtube-scroll">
