@@ -424,14 +424,14 @@
       transition: transform 0.15s ease-out;
     }
 
-    /* PC用：1枚目のような腰〜太ももからのアップ */
+    /* PC：もっと下寄り（太もも〜足元寄り） */
     .hero-character {
-      height: 112vh;
-      max-height: 1200px;
+      height: 115vh;
+      max-height: 1250px;
       width: auto;
-      max-width: 58vw;
+      max-width: 60vw;
       object-fit: cover;
-      object-position: center 32%; /* 腰あたりを中心に */
+      object-position: center 42%; /* 下寄りに調整 */
       filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
       animation: fadeUp 1.2s ease-out 0.5s both, float-soft 6.2s ease-in-out infinite 1.8s;
       user-select: none;
@@ -442,7 +442,7 @@
     .hero-mobile-overlay {
       display: none;
       position: absolute;
-      bottom: 13%;
+      bottom: 12%;
       left: 0;
       right: 0;
       text-align: center;
@@ -976,22 +976,22 @@
         align-items: flex-end;
       }
 
-      /* スマホ用：2枚目のような近い構図 */
+      /* スマホ：上下が切れないように調整（744×1220対応） */
       .hero-character {
-        height: 92svh;
+        height: 82svh;               /* 高さを抑えて上下の切れを軽減 */
         max-height: none;
         max-width: 100%;
         width: 100%;
         object-fit: cover;
-        object-position: center 18%; /* 顔・上半身寄り */
+        object-position: center 28%; /* バランスの良い位置 */
       }
 
       .hero-mobile-overlay {
         display: block;
-        bottom: 12%;
+        bottom: 11%;
       }
       .scroll-hint {
-        bottom: 22px;
+        bottom: 20px;
       }
     }
 
@@ -1040,8 +1040,8 @@
         gap: 14px;
       }
       .hero-character {
-        height: 88svh;
-        object-position: center 15%;
+        height: 80svh;
+        object-position: center 26%;
       }
       .hero-mobile-logo {
         max-width: 290px;
@@ -1050,8 +1050,8 @@
 
     @media (max-width: 400px) {
       .hero-character {
-        height: 85svh;
-        object-position: center 12%;
+        height: 78svh;
+        object-position: center 24%;
       }
     }
   </style>
