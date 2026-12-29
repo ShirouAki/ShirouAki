@@ -182,30 +182,23 @@
     }
     .header-logo:hover { opacity: 1; }
 
-    /* メニュー（非アクティブ時グレーアウト強化） */
+    /* メニュー（文字だけ・装飾なし） */
     .nav-links {
       display: flex;
-      gap: 6px;
+      gap: 28px;
     }
     .nav-links a {
-      color: rgba(155, 149, 176, 0.55);
+      color: var(--text-muted);
       text-decoration: none;
       font-size: 0.88rem;
-      letter-spacing: 0.1em;
-      padding: 8px 18px;
-      border-radius: 999px;
-      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      background: rgba(196, 181, 253, 0.04);
+      letter-spacing: 0.12em;
+      transition: color 0.3s ease;
     }
     .nav-links a:hover {
       color: var(--lavender-soft);
-      background: rgba(196, 181, 253, 0.18);
-      transform: translateY(-1px);
     }
     .nav-links a.active {
       color: var(--lavender-soft);
-      background: rgba(196, 181, 253, 0.22);
-      font-weight: 500;
     }
 
     /* ハンバーガー */
@@ -304,7 +297,7 @@
     .reveal.delay-2 { transition-delay: 0.24s; }
     .reveal.delay-3 { transition-delay: 0.36s; }
 
-    /* ===== 固定背景 ===== */
+    /* ===== 固定背景（ページごとに色変更） ===== */
     .fixed-bg {
       position: fixed;
       top: 0;
@@ -319,7 +312,17 @@
         url('bg.png') center/cover no-repeat;
       background-size: cover, cover;
       z-index: -2;
+      transition: background 0.8s ease;
       animation: bgShift 28s ease-in-out infinite;
+    }
+    /* Galleryページ用の少し紫がかった背景 */
+    body.gallery-mode .fixed-bg {
+      background: 
+        linear-gradient(135deg, 
+          rgba(10, 8, 16, 0.78) 0%, 
+          rgba(14, 10, 24, 0.72) 40%,
+          rgba(12, 8, 22, 0.78) 100%),
+        url('bg.png') center/cover no-repeat;
     }
 
     /* ===== ヒーロー ===== */
@@ -1199,11 +1202,14 @@
 
       pages.forEach(page => page.classList.remove('active'));
 
+      // 背景色の切り替え
       if (hash === 'gallery') {
+        document.body.classList.add('gallery-mode');
         document.getElementById('gallery').classList.add('active');
         document.getElementById('header').classList.add('force-bg');
         setTimeout(revealGalleryItems, 50);
       } else {
+        document.body.classList.remove('gallery-mode');
         document.getElementById('home').classList.add('active');
         document.getElementById('header').classList.remove('force-bg');
 
