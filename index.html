@@ -311,75 +311,82 @@
     /* ===== ヒーロー（新レイアウト） ===== */
     .hero {
       min-height: 100vh;
+      height: 100vh;
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;          /* 中央寄りに変更 */
       position: relative;
-      padding: 0;
+      padding: 0 2vw;
       overflow: hidden;
     }
 
     /* 左サイド（PC用ロゴ） */
     .hero-left {
-      flex: 1;
+      flex: 0 0 auto;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0 3vw 0 4vw;
+      padding-right: 2vw;
       z-index: 2;
+      transition: transform 0.15s ease-out;
     }
 
     .hero-logo-img {
-      max-width: 440px;
-      width: 90%;
+      max-width: 420px;
+      width: 38vw;
       filter: drop-shadow(0 0 28px rgba(196, 181, 253, 0.45));
       animation: fadeUp 1.2s ease-out 0.3s both;
+      will-change: transform;
     }
 
     /* 右サイド（キャラクター） */
     .hero-right {
-      flex: 1.15;
-      height: 100vh;
+      flex: 0 0 auto;
+      height: 100%;
       display: flex;
       align-items: flex-end;
-      justify-content: flex-end;
+      justify-content: center;
       position: relative;
       z-index: 1;
+      transition: transform 0.15s ease-out;
     }
 
     .hero-character {
-      height: 94vh;
-      max-height: 980px;
+      height: 98vh;                 /* 少し大きく */
+      max-height: 1050px;
       width: auto;
+      max-width: 52vw;
       object-fit: contain;
-      object-position: bottom right;
+      object-position: bottom center;
       filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
       animation: fadeUp 1.2s ease-out 0.5s both;
       user-select: none;
       pointer-events: none;
+      will-change: transform;
     }
 
     /* モバイル用オーバーレイロゴ */
     .hero-mobile-overlay {
       display: none;
       position: absolute;
-      bottom: 16%;
+      bottom: 14%;
       left: 0;
       right: 0;
       text-align: center;
       z-index: 3;
       pointer-events: none;
+      transition: transform 0.15s ease-out;
     }
 
     .hero-mobile-logo {
-      max-width: 340px;
-      width: 82%;
+      max-width: 320px;
+      width: 78%;
       filter: drop-shadow(0 0 22px rgba(196, 181, 253, 0.55));
     }
 
     .scroll-hint {
       position: absolute;
-      bottom: 36px;
+      bottom: 28px;
       left: 50%;
       transform: translateX(-50%);
       font-size: 0.75rem;
@@ -865,9 +872,10 @@
     /* ===== レスポンシブ ===== */
     @media (max-width: 900px) {
       .hero {
-        flex-direction: column;
-        justify-content: flex-end;
-        align-items: center;
+        height: 100svh;               /* スマホの実際の画面高さに合わせる */
+        min-height: 100svh;
+        padding: 0;
+        justify-content: center;
       }
 
       .hero-left {
@@ -875,23 +883,27 @@
       }
 
       .hero-right {
-        flex: none;
         width: 100%;
-        height: 100vh;
+        height: 100%;
         justify-content: center;
         align-items: flex-end;
       }
 
       .hero-character {
-        height: 88vh;
+        height: 78svh;                /* 縦に伸びすぎない高さ */
         max-height: none;
-        width: auto;
         max-width: 100%;
+        width: auto;
         object-position: bottom center;
       }
 
       .hero-mobile-overlay {
         display: block;
+        bottom: 12%;
+      }
+
+      .scroll-hint {
+        bottom: 22px;
       }
     }
 
@@ -915,16 +927,16 @@
         gap: 14px;
       }
       .hero-character {
-        height: 82vh;
+        height: 74svh;
       }
       .hero-mobile-logo {
-        max-width: 300px;
+        max-width: 290px;
       }
     }
 
     @media (max-width: 400px) {
       .hero-character {
-        height: 78vh;
+        height: 70svh;
       }
     }
   </style>
@@ -982,19 +994,19 @@
   <!-- ========== HOME ========== -->
   <div id="home" class="page">
     <!-- 新ヒーロー -->
-    <section class="hero">
+    <section class="hero" id="hero">
       <!-- PC用 左側ロゴ -->
-      <div class="hero-left">
-        <img src="logo.png" alt="紫狼あき" class="hero-logo-img">
+      <div class="hero-left" id="hero-left">
+        <img src="logo.png" alt="紫狼あき" class="hero-logo-img" id="hero-logo">
       </div>
 
-      <!-- 右側キャラクター（プロフィールで使っていたイラスト） -->
-      <div class="hero-right">
-        <img src="profile.png" alt="紫狼あき" class="hero-character">
+      <!-- 右側キャラクター -->
+      <div class="hero-right" id="hero-right">
+        <img src="profile.png" alt="紫狼あき" class="hero-character" id="hero-character">
       </div>
 
       <!-- スマホ用オーバーレイロゴ -->
-      <div class="hero-mobile-overlay">
+      <div class="hero-mobile-overlay" id="hero-mobile-overlay">
         <img src="logo.png" alt="紫狼あき" class="hero-mobile-logo">
       </div>
 
@@ -1006,7 +1018,6 @@
       <section class="section" id="profile">
         <div class="section-title reveal">Profile</div>
         <div class="profile-card reveal delay-1">
-          <!-- 以前ヒーローにあったアイコン -->
           <img src="icon.jpg" alt="紫狼あき">
           <div class="profile-info">
             <h2>紫狼あき</h2>
@@ -1479,6 +1490,49 @@
     };
     window.addEventListener('scroll', revealOnScroll);
     window.addEventListener('load', revealOnScroll);
+
+    // ===== マウス追従パララックス（PCのみ） =====
+    const heroLeft = document.getElementById('hero-left');
+    const heroRight = document.getElementById('hero-right');
+    const heroMobileOverlay = document.getElementById('hero-mobile-overlay');
+
+    let mouseX = 0;
+    let mouseY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      // スマホでは無効
+      if (window.innerWidth <= 900) return;
+
+      mouseX = (e.clientX / window.innerWidth - 0.5) * 2;  // -1 ~ 1
+      mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+    });
+
+    function animateParallax() {
+      // スムーズに追従
+      currentX += (mouseX - currentX) * 0.06;
+      currentY += (mouseY - currentY) * 0.06;
+
+      if (window.innerWidth > 900) {
+        // ロゴは少し大きく動かす
+        if (heroLeft) {
+          heroLeft.style.transform = `translate(${currentX * 18}px, ${currentY * 12}px)`;
+        }
+        // キャラクターは少し控えめに動かす
+        if (heroRight) {
+          heroRight.style.transform = `translate(${currentX * -12}px, ${currentY * 8}px)`;
+        }
+      } else {
+        // モバイルはリセット
+        if (heroLeft) heroLeft.style.transform = '';
+        if (heroRight) heroRight.style.transform = '';
+        if (heroMobileOverlay) heroMobileOverlay.style.transform = '';
+      }
+
+      requestAnimationFrame(animateParallax);
+    }
+    animateParallax();
   </script>
 </body>
 </html>
