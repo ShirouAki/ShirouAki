@@ -424,26 +424,26 @@
       transition: transform 0.15s ease-out;
     }
 
-    /* PC：大きくして少し下げる */
+    /* PC：がっつり大きく + 下に */
     .hero-character {
-      height: 108vh;                /* 大きく */
-      max-height: 1150px;
+      height: 118vh;                /* がっつり大きく */
+      max-height: 1280px;
       width: auto;
-      max-width: 58vw;
+      max-width: 62vw;
       object-fit: cover;
-      object-position: center 28%;  /* 少し下寄り */
+      object-position: center 30%;  /* 下寄り */
       filter: drop-shadow(0 12px 45px rgba(0, 0, 0, 0.45));
       animation: fadeUp 1.2s ease-out 0.5s both, float-soft 6.2s ease-in-out infinite 1.8s;
       user-select: none;
       pointer-events: none;
       will-change: transform;
-      margin-bottom: -4vh;          /* さらに少し下げる */
+      margin-bottom: -8vh;          /* さらに下に */
     }
 
     .hero-mobile-overlay {
       display: none;
       position: absolute;
-      bottom: 10%;
+      bottom: 9%;
       left: 0;
       right: 0;
       text-align: center;
@@ -977,23 +977,23 @@
         align-items: flex-end;
       }
 
-      /* スマホ：大きくして上に上げる */
+      /* スマホ：あと少し大きく */
       .hero-character {
-        height: 88svh;                /* 大きく */
+        height: 92svh;                /* あと少し大きく */
         max-height: none;
         max-width: 100%;
         width: 100%;
         object-fit: cover;
-        object-position: center 18%;  /* 上寄りに */
+        object-position: center 17%;  /* 上寄り維持 */
         margin-bottom: 0;
       }
 
       .hero-mobile-overlay {
         display: block;
-        bottom: 9%;
+        bottom: 8%;
       }
       .scroll-hint {
-        bottom: 16px;
+        bottom: 14px;
       }
     }
 
@@ -1042,8 +1042,8 @@
         gap: 14px;
       }
       .hero-character {
-        height: 86svh;
-        object-position: center 16%;
+        height: 90svh;
+        object-position: center 15%;
       }
       .hero-mobile-logo {
         max-width: 280px;
@@ -1052,8 +1052,8 @@
 
     @media (max-width: 400px) {
       .hero-character {
-        height: 84svh;
-        object-position: center 15%;
+        height: 88svh;
+        object-position: center 14%;
       }
     }
   </style>
