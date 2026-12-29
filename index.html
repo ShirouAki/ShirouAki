@@ -182,23 +182,16 @@
     }
     .header-logo:hover { opacity: 1; }
 
-    /* メニュー（文字だけ・装飾なし） */
+    /* メニュー（常にラベンダー・装飾なし） */
     .nav-links {
       display: flex;
       gap: 28px;
     }
     .nav-links a {
-      color: var(--text-muted);
+      color: var(--lavender-soft);
       text-decoration: none;
       font-size: 0.88rem;
       letter-spacing: 0.12em;
-      transition: color 0.3s ease;
-    }
-    .nav-links a:hover {
-      color: var(--lavender-soft);
-    }
-    .nav-links a.active {
-      color: var(--lavender-soft);
     }
 
     /* ハンバーガー */
@@ -246,17 +239,12 @@
     }
     .mobile-nav a {
       display: block;
-      color: var(--text-muted);
+      color: var(--lavender-soft);
       text-decoration: none;
       font-size: 1.1rem;
       letter-spacing: 0.1em;
       padding: 16px 0;
       border-bottom: 1px solid rgba(196, 181, 253, 0.08);
-      transition: color 0.3s;
-    }
-    .mobile-nav a:hover,
-    .mobile-nav a.active {
-      color: var(--lavender-soft);
     }
     .mobile-overlay {
       position: fixed;
@@ -315,7 +303,6 @@
       transition: background 0.8s ease;
       animation: bgShift 28s ease-in-out infinite;
     }
-    /* Galleryページ用の少し紫がかった背景 */
     body.gallery-mode .fixed-bg {
       background: 
         linear-gradient(135deg, 
@@ -1198,11 +1185,9 @@
     function showPage() {
       const hash = window.location.hash.slice(1) || 'home';
       const pages = document.querySelectorAll('.page');
-      const navLinks = document.querySelectorAll('.nav-links a, .mobile-nav a');
 
       pages.forEach(page => page.classList.remove('active'));
 
-      // 背景色の切り替え
       if (hash === 'gallery') {
         document.body.classList.add('gallery-mode');
         document.getElementById('gallery').classList.add('active');
@@ -1222,17 +1207,6 @@
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
       }
-
-      navLinks.forEach(link => {
-        const page = link.getAttribute('data-page');
-        const href = link.getAttribute('href');
-        if ((hash === 'gallery' && page === 'gallery') ||
-            (hash !== 'gallery' && page === 'home' && (href === `#${hash}` || hash === 'home' || href === '#home'))) {
-          link.classList.add('active');
-        } else {
-          link.classList.remove('active');
-        }
-      });
     }
 
     window.addEventListener('hashchange', showPage);
