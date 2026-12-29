@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>紫狼あき | ShirouAki</title>
 
-  <!-- OGP設定 -->
+  <!-- OGP設定（新しいURL） -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="紫狼あき | ShirouAki">
   <meta property="og:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
-  <meta property="og:url" content="https://shirouaki.github.io/ShirouAki/">
-  <meta property="og:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+  <meta property="og:url" content="https://shirouaki.github.io/official/">
+  <meta property="og:image" content="https://shirouaki.github.io/official/opg.png">
   <meta property="og:site_name" content="紫狼あき">
   <meta property="og:locale" content="ja_JP">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="紫狼あき | ShirouAki">
   <meta name="twitter:description" content="Twitchでのんびりゲーム配信してます。気軽に見に来てくれると嬉しいです。">
-  <meta name="twitter:image" content="https://shirouaki.github.io/ShirouAki/opg.png">
+  <meta name="twitter:image" content="https://shirouaki.github.io/official/opg.png">
 
   <style>
     :root {
@@ -485,7 +485,7 @@
       margin-top: 4px;
     }
 
-    /* ボタン */
+    /* ボタン共通 */
     .btn-main {
       display: inline-block;
       background: linear-gradient(135deg, #a78bfa, #c4b5fd);
@@ -519,23 +519,31 @@
     }
     .btn-main:hover::after { opacity: 0.65; }
 
+    /* もっと見るボタン（修正版） */
     .btn-more {
       display: inline-block;
+      background: transparent;
       border: 1.5px solid var(--lavender);
       color: var(--lavender-soft);
       text-decoration: none;
-      padding: 12px 32px;
+      padding: 12px 36px;
       border-radius: 999px;
       font-size: 0.95rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       transition: all 0.35s ease;
+      position: relative;
+      overflow: hidden;
     }
     .btn-more:hover {
-      background: rgba(196, 181, 253, 0.12);
+      background: rgba(196, 181, 253, 0.15);
+      color: #fff;
       transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(196, 181, 253, 0.15);
+      box-shadow: 0 8px 25px rgba(196, 181, 253, 0.25);
+      border-color: var(--lavender-soft);
     }
 
-    /* アーカイブ（YouTube + Twitchアーカイブ） */
+    /* アーカイブ */
     .archive-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -637,12 +645,12 @@
       color: var(--text-muted);
     }
 
-    /* ギャラリープレビュー（TOP） */
+    /* ギャラリープレビュー */
     .gallery-preview {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 32px;
     }
     .gallery-preview-item {
       border-radius: 12px;
@@ -979,7 +987,7 @@
         </div>
       </section>
 
-      <!-- Archive (YouTube + Twitchアーカイブ) -->
+      <!-- Archive -->
       <section class="section" id="archive">
         <div class="section-title reveal">Latest Archive</div>
         <div class="archive-grid reveal delay-1">
@@ -1041,7 +1049,7 @@
       <section class="section" id="gallery-preview-section">
         <div class="section-title reveal">Gallery</div>
         <div class="gallery-preview" id="gallery-preview"></div>
-        <div style="text-align: center;">
+        <div style="text-align: center; margin-top: 8px;">
           <a href="#gallery" class="btn-more reveal delay-1">もっと見る</a>
         </div>
       </section>
@@ -1207,7 +1215,7 @@
 
     window.addEventListener('hashchange', showPage);
 
-    // ===== ギャラリー生成（フル） =====
+    // ===== ギャラリー生成 =====
     const galleryContainer = document.getElementById('gallery-container');
     if (galleryContainer && typeof galleryImages !== 'undefined') {
       galleryImages.forEach((item, index) => {
@@ -1240,7 +1248,7 @@
       });
     }
 
-    // ===== ギャラリープレビュー（TOP） =====
+    // ===== ギャラリープレビュー =====
     const previewContainer = document.getElementById('gallery-preview');
     if (previewContainer && typeof galleryImages !== 'undefined') {
       galleryImages.slice(0, 3).forEach((item, index) => {
