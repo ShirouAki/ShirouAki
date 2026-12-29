@@ -125,8 +125,6 @@
       0%, 100% { opacity: 1; }
       50% { opacity: 0.5; }
     }
-
-    /* 背景のゆっくりした変化 */
     @keyframes bgShift {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -156,7 +154,7 @@
     }
     body:hover .cursor-glow { opacity: 1; }
 
-    /* ===== ヘッダー（メニュー完全統一） ===== */
+    /* ===== ヘッダー ===== */
     .header {
       position: fixed;
       top: 0;
@@ -184,6 +182,7 @@
     }
     .header-logo:hover { opacity: 1; }
 
+    /* メニュー統一（常に薄い背景） */
     .nav-links {
       display: flex;
       gap: 6px;
@@ -196,16 +195,16 @@
       padding: 8px 18px;
       border-radius: 999px;
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-      position: relative;
+      background: rgba(196, 181, 253, 0.06);
     }
     .nav-links a:hover {
       color: var(--lavender-soft);
-      background: rgba(196, 181, 253, 0.12);
+      background: rgba(196, 181, 253, 0.18);
       transform: translateY(-1px);
     }
     .nav-links a.active {
       color: var(--lavender-soft);
-      background: rgba(196, 181, 253, 0.18);
+      background: rgba(196, 181, 253, 0.22);
     }
 
     /* ハンバーガー */
@@ -304,7 +303,7 @@
     .reveal.delay-2 { transition-delay: 0.24s; }
     .reveal.delay-3 { transition-delay: 0.36s; }
 
-    /* ===== 固定背景（ゆっくり変化） ===== */
+    /* ===== 固定背景 ===== */
     .fixed-bg {
       position: fixed;
       top: 0;
@@ -903,9 +902,9 @@
 
     <nav class="nav-links">
       <a href="#home" data-page="home">Home</a>
-      <a href="#gallery" data-page="gallery">Gallery</a>
       <a href="#profile" data-page="home">Profile</a>
       <a href="#links" data-page="home">Links</a>
+      <a href="#gallery" data-page="gallery">Gallery</a>
       <a href="#contact" data-page="home">Contact</a>
     </nav>
 
@@ -920,10 +919,10 @@
   <div class="mobile-overlay" id="mobile-overlay"></div>
   <nav class="mobile-nav" id="mobile-nav">
     <a href="#home" data-page="home">Home</a>
-    <a href="#gallery" data-page="gallery">Gallery</a>
     <a href="#profile" data-page="home">Profile</a>
-    <a href="#status" data-page="home">Status</a>
     <a href="#links" data-page="home">Links</a>
+    <a href="#gallery" data-page="gallery">Gallery</a>
+    <a href="#status" data-page="home">Status</a>
     <a href="#contact" data-page="home">Contact</a>
   </nav>
 
@@ -973,30 +972,12 @@
         </div>
       </section>
 
-      <!-- YouTube横スクロール -->
+      <!-- YouTube横スクロール（API自動更新） -->
       <section class="section" id="archive">
         <div class="section-title reveal">Latest Videos</div>
-        <div class="youtube-scroll reveal delay-1">
-          <!-- 最新から数本を横並び（playlistの先頭から自動で出るわけではないので、必要に応じて個別IDに差し替えてください） -->
-          <div class="youtube-item">
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUwK2Rv-MpKqw-msfI-Ns3UA&index=1" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="youtube-item">
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUwK2Rv-MpKqw-msfI-Ns3UA&index=2" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="youtube-item">
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUwK2Rv-MpKqw-msfI-Ns3UA&index=3" allowfullscreen></iframe>
-            </div>
-          </div>
-          <div class="youtube-item">
-            <div class="video-wrapper">
-              <iframe src="https://www.youtube.com/embed?listType=playlist&list=UUwK2Rv-MpKqw-msfI-Ns3UA&index=4" allowfullscreen></iframe>
-            </div>
+        <div class="youtube-scroll reveal delay-1" id="youtube-scroll">
+          <div style="color: var(--text-muted); padding: 40px; text-align: center; width: 100%;">
+            動画を読み込み中...
           </div>
         </div>
       </section>
@@ -1083,6 +1064,11 @@
 
   <script src="gallery.js"></script>
   <script>
+    // ===== YouTube API設定 =====
+    const YOUTUBE_API_KEY = 'AIzaSyBCo0g8Z2Bauk1SPpqAZFYaJN12L0taA6Q';
+    const CHANNEL_ID = 'UCwK2Rv-MpKqw-msfI-Ns3UA';
+    const MAX_RESULTS = 6;
+
     // ===== ローディング =====
     window.addEventListener('load', () => {
       const loaderCanvas = document.getElementById('loader-particles');
@@ -1133,8 +1119,54 @@
       setTimeout(() => {
         document.getElementById('loader').classList.add('fade-out');
         showPage();
+        loadLatestYouTubeVideos();
       }, 3200);
     });
+
+    // ===== YouTube最新動画取得 =====
+    async function loadLatestYouTubeVideos() {
+      const container = document.getElementById('youtube-scroll');
+      if (!container) return;
+
+      try {
+        const url = `https://www.googleapis.com/youtube/v3/search?key=${YOUTUBE_API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=${MAX_RESULTS}&type=video`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.items || data.items.length === 0) {
+          container.innerHTML = '<div style="color:var(--text-muted);padding:40px;text-align:center;width:100%;">動画が見つかりませんでした</div>';
+          return;
+        }
+
+        container.innerHTML = '';
+        data.items.forEach(item => {
+          const videoId = item.id.videoId;
+          const title = item.snippet.title;
+
+          const div = document.createElement('div');
+          div.className = 'youtube-item';
+          div.innerHTML = `
+            <div class="video-wrapper">
+              <iframe 
+                src="https://www.youtube.com/embed/${videoId}" 
+                title="${title}"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+          `;
+          container.appendChild(div);
+        });
+      } catch (error) {
+        console.error('YouTube API Error:', error);
+        container.innerHTML = `
+          <div style="color:var(--text-muted);padding:40px;text-align:center;width:100%;">
+            動画の取得に失敗しました<br>
+            <a href="https://www.youtube.com/channel/${CHANNEL_ID}" target="_blank" style="color:var(--lavender);">YouTubeチャンネルを見る</a>
+          </div>`;
+      }
+    }
 
     // ===== ハンバーガーメニュー =====
     const hamburger = document.getElementById('hamburger');
